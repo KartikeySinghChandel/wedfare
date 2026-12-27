@@ -3,9 +3,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
   Check,
+  CheckCircle2,
   Menu,
+  MessageCircle,
   Minus,
   QrCode,
+  Send,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -17,19 +20,68 @@ import {
   COMPARISON_ROWS,
   PLANS,
   parseWeddingCode,
+  type LeadRecord,
   type WeddingRecord,
 } from '../data/weddings';
 
 interface LandingPageProps {
   weddings: WeddingRecord[];
+  onAddLead: (lead: LeadRecord) => void;
 }
 
-export default function LandingPage({ weddings }: LandingPageProps) {
+export default function LandingPage({ weddings, onAddLead }: LandingPageProps) {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [guestCode, setGuestCode] = useState('');
   const [codeError, setCodeError] = useState('');
   const [qrOpen, setQrOpen] = useState(false);
+
+  // Direct inquiry form state
+  const [inqName, setInqName] = useState('');
+  const [inqPhone, setInqPhone] = useState('');
+  const [inqEmail, setInqEmail] = useState('');
+  const [inqEvent, setInqEvent] = useState('Wedding');
+  const [inqDate, setInqDate] = useState('');
+  const [inqMessage, setInqMessage] = useState('');
+  const [inqSent, setInqSent] = useState(false);
+
+  function handleSendInquiry(e: React.FormEvent) {
+    e.preventDefault();
+    if (!inqName.trim() || !inqMessage.trim()) return;
+    const now = new Date().toLocaleTimeString('en-IN', {
+      hour: 'numeric',
+      minute: '2-digit',
+    });
+    const lead: LeadRecord = {
+      id: `lead-${Date.now()}`,
+      name: inqName.trim(),
+      phone: inqPhone.trim() || '+91 98000 00000',
+      email: inqEmail.trim(),
+      eventType: inqEvent,
+      eventDate: inqDate.trim() || 'TBD',
+      city: 'India',
+      budget: 'Inquiry',
+      status: 'New',
+      source: 'Website Inquiry',
+      unread: true,
+      createdAt: 'Just now',
+      messages: [
+        {
+          id: `msg-${Date.now()}`,
+          sender: 'client',
+          text: inqMessage.trim(),
+          time: now,
+        },
+      ],
+    };
+    onAddLead(lead);
+    setInqSent(true);
+    setInqName('');
+    setInqPhone('');
+    setInqEmail('');
+    setInqDate('');
+    setInqMessage('');
+  }
 
   function handleFindPhotos() {
     const parsed = parseWeddingCode(guestCode);
@@ -62,6 +114,9 @@ export default function LandingPage({ weddings }: LandingPageProps) {
             </a>
             <a href="#compare" className="text-[14.5px] font-medium text-[#3a3a3a] transition hover:text-[#141414]">
               Compare
+            </a>
+            <a href="#connect" className="text-[14.5px] font-medium text-[#3a3a3a] transition hover:text-[#141414]">
+              Connect
             </a>
             <Link to="/login" className="text-[14.5px] font-medium text-[#3a3a3a] transition hover:text-[#141414]">
               Login
@@ -516,6 +571,117 @@ export default function LandingPage({ weddings }: LandingPageProps) {
           </p>
         </motion.section>
 
+        {/* CONNECT WITH US / DIRECT MESSAGE TO LEADS CRM */}
+        <motion.section
+          id="connect"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7 }}
+          className="mt-24 sm:mt-28"
+        >
+          <div className="grid gap-8 overflow-hidden rounded-[28px] border border-[#efeae6] bg-white p-7 shadow-[0_26px_64px_rgba(40,24,16,0.05)] md:grid-cols-[0.95fr_1.05fr] md:p-10">
+            <div className="flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#efe2cf] bg-[#fff8f0] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9f7942]">
+                  <MessageCircle className="h-3 w-3" />
+                  Connect With Us
+                </div>
+                <h2 className="font-serif-display mt-4 text-[clamp(36px,4.6vw,52px)] font-normal leading-[1.02] tracking-[-0.03em] text-[#141414]">
+                  Message our studio directly.
+                </h2>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#6f6a64]">
+                  Planning a wedding, pre-wedding, or event? Send us a direct message right here. Your inquiry goes straight into our Leads inbox so we can reply instantly.
+                </p>
+              </div>
+              <div className="mt-6 rounded-2xl border border-[#f0ebe6] bg-[#faf8f6] p-4 text-[13px] text-[#5e5954]">
+                <strong className="block text-[#141414]">For Studio Owners:</strong>
+                After sending a message here, sign in to the Studio Panel and open <strong>Leads</strong> to view and reply directly!
+              </div>
+            </div>
+
+            <div>
+              {inqSent ? (
+                <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50/70 p-8 text-center">
+                  <CheckCircle2 className="h-10 w-10 text-emerald-600" />
+                  <h3 className="font-serif-display mt-3 text-[32px] text-[#141414]">
+                    Message received!
+                  </h3>
+                  <p className="mt-1.5 text-[14px] text-[#5e5954]">
+                    Your inquiry is now live inside the Studio <strong>Leads</strong> inbox. We’ll reply shortly.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setInqSent(false)}
+                    className="mt-5 rounded-full bg-[#1b1b1b] px-5 py-2 text-[13px] font-semibold text-white cursor-pointer"
+                  >
+                    Send another message
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSendInquiry} className="space-y-3.5">
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <input
+                      required
+                      value={inqName}
+                      onChange={(e) => setInqName(e.target.value)}
+                      placeholder="Your name / Couple name *"
+                      className="h-11 rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-4 text-[14px] outline-none focus:border-[#1b1b1b] focus:bg-white"
+                    />
+                    <input
+                      value={inqPhone}
+                      onChange={(e) => setInqPhone(e.target.value)}
+                      placeholder="WhatsApp / Phone number"
+                      className="h-11 rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-4 text-[14px] outline-none focus:border-[#1b1b1b] focus:bg-white"
+                    />
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <input
+                      type="email"
+                      value={inqEmail}
+                      onChange={(e) => setInqEmail(e.target.value)}
+                      placeholder="Email / Gmail"
+                      className="h-11 rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-4 text-[14px] outline-none focus:border-[#1b1b1b] focus:bg-white sm:col-span-1"
+                    />
+                    <select
+                      value={inqEvent}
+                      onChange={(e) => setInqEvent(e.target.value)}
+                      className="h-11 rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3 text-[13.5px] outline-none"
+                    >
+                      <option>Wedding</option>
+                      <option>Pre-Wedding</option>
+                      <option>Engagement</option>
+                      <option>Reception</option>
+                      <option>Birthday</option>
+                    </select>
+                    <input
+                      value={inqDate}
+                      onChange={(e) => setInqDate(e.target.value)}
+                      placeholder="Event date"
+                      className="h-11 rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14px] outline-none focus:border-[#1b1b1b] focus:bg-white"
+                    />
+                  </div>
+                  <textarea
+                    required
+                    rows={3}
+                    value={inqMessage}
+                    onChange={(e) => setInqMessage(e.target.value)}
+                    placeholder="Tell us about your event, venue, or questions…"
+                    className="w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] p-4 text-[14px] outline-none focus:border-[#1b1b1b] focus:bg-white"
+                  />
+                  <button
+                    type="submit"
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1b1b1b] text-[15px] font-semibold text-white transition hover:bg-[#2f2f2f] cursor-pointer"
+                  >
+                    <Send className="h-4 w-4" />
+                    Send direct message
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </motion.section>
+
         {/* CLOSING CTA */}
         <motion.section
           initial={{ opacity: 0, y: 24 }}
@@ -550,6 +716,15 @@ export default function LandingPage({ weddings }: LandingPageProps) {
       <footer className="border-t border-[#efeae6] px-6 py-8 text-center text-[13px] text-[#8a847c]">
         © 2026 WedFace — every guest gets their photos, from one selfie.
       </footer>
+
+      <a
+        href="#connect"
+        aria-label="Message studio"
+        className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-full bg-[#1b1b1b] px-5 py-3 text-[13.5px] font-semibold text-white shadow-[0_14px_34px_rgba(20,20,20,0.28)] transition hover:-translate-y-0.5 hover:bg-[#2f2f2f]"
+      >
+        <MessageCircle className="h-4 w-4 text-[#e8c896]" />
+        <span className="hidden sm:inline">Message us</span>
+      </a>
 
       <QrScannerModal open={qrOpen} onClose={() => setQrOpen(false)} />
     </div>
