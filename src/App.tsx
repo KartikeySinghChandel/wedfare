@@ -17,10 +17,13 @@ import {
   type WatermarkSettings,
   type WeddingRecord,
 } from './data/weddings';
+import InstagramFollowGateScreen from './components/InstagramFollowGateScreen';
 import LandingPage from './pages/LandingPage';
 import AuthPage from './pages/AuthPage';
 import StudioDashboard from './pages/StudioDashboard';
 import GuestAlbumPage from './pages/GuestAlbumPage';
+
+const IG_SESSION_KEY = 'wedface_ig_followed_session_v1';
 
 export default function App() {
   const [user, setUser] = useState<StudioUser | null>(() => loadStudioUser());
@@ -28,6 +31,13 @@ export default function App() {
   const [watermark, setWatermark] = useState<WatermarkSettings>(() => loadWatermark());
   const [igGate, setIgGate] = useState<InstagramGateSettings>(() => loadIgGate());
   const [leads, setLeads] = useState<LeadRecord[]>(() => loadLeads());
+  const [igFollowed, setIgFollowed] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem(IG_SESSION_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
 
   function handleAuth(nextUser: StudioUser) {
     setUser(nextUser);
@@ -37,6 +47,21 @@ export default function App() {
   function handleLogout() {
     setUser(null);
     saveStudioUser(null);
+    setIgFollowed(false);
+    try {
+      sessionStorage.removeItem(IG_SESSION_KEY);
+    } catch {
+      // ignore
+    }
+  }
+
+  function handleIgUnlocked() {
+    setIgFollowed(true);
+    try {
+      sessionStorage.setItem(IG_SESSION_KEY, 'true');
+    } catch {
+      // ignore
+    }
   }
 
   function handleUpdateWeddings(next: WeddingRecord[]) {
@@ -76,6 +101,8 @@ export default function App() {
     handleUpdateWeddings(next);
   }
 
+  const mustFollowIg = Boolean(user && igGate.enabled && !igFollowed);
+
   return (
     <BrowserRouter>
       <Routes>
@@ -96,7 +123,16 @@ export default function App() {
         <Route
           path="/dashboard"
           element={
-            user ? (
+            !user ? (
+              <Navigate to="/login" replace />
+            ) : mustFollowIg ? (
+              <InstagramFollowGateScreen
+                igGate={igGate}
+                userName={user.ownerName}
+                onUnlocked={handleIgUnlocked}
+                onLogout={handleLogout}
+              />
+            ) : (
               <StudioDashboard
                 user={user}
                 weddings={weddings}
@@ -110,8 +146,6 @@ export default function App() {
                 onUpdateUser={handleAuth}
                 onLogout={handleLogout}
               />
-            ) : (
-              <Navigate to="/login" replace />
             )
           }
         />

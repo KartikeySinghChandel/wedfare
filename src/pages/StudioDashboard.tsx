@@ -12,6 +12,7 @@ import {
   LogOut,
   Palette,
   Plus,
+  QrCode,
   Search,
   Sparkles,
   UploadCloud,
@@ -21,6 +22,7 @@ import {
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import ClientEditorModal from '../components/studio/ClientEditorModal';
+import ClientQrModal from '../components/studio/ClientQrModal';
 import LeadsPanel from '../components/studio/LeadsPanel';
 import ToolsPanel from '../components/studio/ToolsPanel';
 import {
@@ -68,9 +70,10 @@ export default function StudioDashboard({
   const [search, setSearch] = useState('');
   const [toast, setToast] = useState('');
 
-  // Client Editor Modal
+  // Client Editor & QR Modal
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingClient, setEditingClient] = useState<WeddingRecord | null>(null);
+  const [qrWedding, setQrWedding] = useState<WeddingRecord | null>(null);
 
   // Upload simulation state
   const [uploadingForId, setUploadingForId] = useState<string | null>(null);
@@ -488,6 +491,14 @@ export default function StudioDashboard({
                               </label>
                               <button
                                 type="button"
+                                onClick={() => setQrWedding(w)}
+                                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#e3d2b9] bg-[#fff8f0] px-3.5 text-[12.5px] font-semibold text-[#7a5c28] hover:bg-[#f7ead6] cursor-pointer"
+                              >
+                                <QrCode className="h-3.5 w-3.5" />
+                                QR Code
+                              </button>
+                              <button
+                                type="button"
                                 onClick={() => {
                                   navigator.clipboard
                                     ?.writeText(`${window.location.origin}/w/${w.code}`)
@@ -811,6 +822,14 @@ export default function StudioDashboard({
           </AnimatePresence>
         </main>
       </div>
+
+      {/* Per-Client Scannable QR Card Modal */}
+      <ClientQrModal
+        open={Boolean(qrWedding)}
+        wedding={qrWedding}
+        studioName={user.studioName}
+        onClose={() => setQrWedding(null)}
+      />
 
       {/* Per-Client Creator, Cover Designer & Drive Link Modal */}
       <ClientEditorModal

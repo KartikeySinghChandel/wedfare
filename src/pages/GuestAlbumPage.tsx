@@ -8,10 +8,12 @@ import {
   HardDrive,
   Heart,
   Lock,
+  QrCode,
   ScanFace,
   Sparkles,
   Unlock,
 } from 'lucide-react';
+import ClientQrModal from '../components/studio/ClientQrModal';
 
 function IgIcon({ className }: { className?: string }) {
   return (
@@ -58,6 +60,7 @@ export default function GuestAlbumPage({
   const [pinUnlocked, setPinUnlocked] = useState(false);
   const [pinError, setPinError] = useState('');
   const [followedIg, setFollowedIg] = useState(false);
+  const [qrOpen, setQrOpen] = useState(false);
 
   const showIgGate = igGate.enabled && !followedIg;
   const cover = wedding.coverDesign;
@@ -114,9 +117,19 @@ export default function GuestAlbumPage({
             <ArrowLeft className="h-4 w-4" />
             WedFace
           </Link>
-          <span className="rounded-full border border-[#e6e1db] bg-white px-3.5 py-1 text-[12px] font-semibold tracking-[0.08em] text-[#1b1b1b]">
-            {wedding.code}
-          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setQrOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#e3d2b9] bg-[#fff8f0] px-3 py-1 text-[12px] font-semibold text-[#7a5c28] hover:bg-[#f7ead6] cursor-pointer"
+            >
+              <QrCode className="h-3.5 w-3.5" />
+              QR Card
+            </button>
+            <span className="rounded-full border border-[#e6e1db] bg-white px-3.5 py-1 text-[12px] font-semibold tracking-[0.08em] text-[#1b1b1b]">
+              {wedding.code}
+            </span>
+          </div>
         </div>
       </header>
 
@@ -446,6 +459,12 @@ export default function GuestAlbumPage({
           </motion.div>
         )}
       </AnimatePresence>
+      <ClientQrModal
+        open={qrOpen}
+        wedding={wedding}
+        studioName={watermark.studioName}
+        onClose={() => setQrOpen(false)}
+      />
     </div>
   );
 }

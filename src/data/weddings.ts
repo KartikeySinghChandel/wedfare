@@ -136,8 +136,8 @@ export const INITIAL_WATERMARK: WatermarkSettings = {
 };
 
 export const INITIAL_IG_GATE: InstagramGateSettings = {
-  username: '',
-  enabled: false,
+  username: 'yourstudio',
+  enabled: true,
 };
 
 export const INITIAL_LEADS: LeadRecord[] = [
