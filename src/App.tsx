@@ -22,6 +22,7 @@ import LandingPage from './pages/LandingPage';
 import AuthPage from './pages/AuthPage';
 import StudioDashboard from './pages/StudioDashboard';
 import GuestAlbumPage from './pages/GuestAlbumPage';
+import ClientPanel from './pages/ClientPanel';
 
 const IG_SESSION_KEY = 'wedface_ig_followed_session_v1';
 
@@ -101,6 +102,51 @@ export default function App() {
     handleUpdateWeddings(next);
   }
 
+  function handleSendClientMessage(
+    clientName: string,
+    text: string,
+    phone?: string,
+    email?: string
+  ) {
+    const now = new Date().toLocaleTimeString('en-IN', {
+      hour: 'numeric',
+      minute: '2-digit',
+    });
+    const existing = leads.find((l) => l.name.toLowerCase() === clientName.toLowerCase());
+    if (existing) {
+      handleUpdateLeads(
+        leads.map((l) =>
+          l.id === existing.id
+            ? {
+                ...l,
+                unread: true,
+                messages: [
+                  ...l.messages,
+                  { id: `msg-${Date.now()}`, sender: 'client', text, time: now },
+                ],
+              }
+            : l
+        )
+      );
+    } else {
+      handleAddLead({
+        id: `lead-${Date.now()}`,
+        name: clientName,
+        phone: phone || '+91 98000 00000',
+        email: email || '',
+        eventType: 'Wedding',
+        eventDate: 'Active Client',
+        city: 'Client Portal',
+        budget: 'Active',
+        status: 'Booked',
+        source: 'Website Inquiry',
+        unread: true,
+        createdAt: 'Just now',
+        messages: [{ id: `msg-${Date.now()}`, sender: 'client', text, time: now }],
+      });
+    }
+  }
+
   const mustFollowIg = Boolean(user && igGate.enabled && !igFollowed);
 
   return (
@@ -147,6 +193,18 @@ export default function App() {
                 onLogout={handleLogout}
               />
             )
+          }
+        />
+        <Route
+          path="/client"
+          element={
+            <ClientPanel
+              weddings={weddings}
+              watermark={watermark}
+              leads={leads}
+              onToggleLike={handleToggleLike}
+              onSendClientMessage={handleSendClientMessage}
+            />
           }
         />
         <Route

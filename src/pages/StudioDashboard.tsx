@@ -355,13 +355,22 @@ export default function StudioDashboard({
               {activeTab === 'plans' && 'Plans'}
               {activeTab === 'profile' && 'Profile'}
             </h1>
-            <Link
-              to="/"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#e6e1db] bg-white px-4 text-[12.5px] font-semibold text-[#5e5954] hover:text-[#141414]"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-              View Website
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link
+                to="/client"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#e3d2b9] bg-[#fff8f0] px-4 text-[12.5px] font-semibold text-[#7a5c28] hover:bg-[#f7ead6]"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                Client Panel
+              </Link>
+              <Link
+                to="/"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#e6e1db] bg-white px-4 text-[12.5px] font-semibold text-[#5e5954] hover:text-[#141414]"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                View Website
+              </Link>
+            </div>
           </div>
 
           <AnimatePresence mode="wait">

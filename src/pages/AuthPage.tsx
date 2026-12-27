@@ -255,7 +255,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
       setError('Invalid OTP. Please enter the 6-digit code shown above.');
       return;
     }
-    navigate('/w/ANVI-9SJV');
+    navigate('/client');
   }
 
   const switchMode = (m: AuthMode) => {

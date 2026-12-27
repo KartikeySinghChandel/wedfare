@@ -118,6 +118,9 @@ export default function LandingPage({ weddings, onAddLead }: LandingPageProps) {
             <a href="#connect" className="text-[14.5px] font-medium text-[#3a3a3a] transition hover:text-[#141414]">
               Connect
             </a>
+            <Link to="/client" className="text-[14.5px] font-medium text-[#9f7942] transition hover:text-[#141414]">
+              Client Panel
+            </Link>
             <Link to="/login" className="text-[14.5px] font-medium text-[#3a3a3a] transition hover:text-[#141414]">
               Login
             </Link>
