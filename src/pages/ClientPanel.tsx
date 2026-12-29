@@ -240,7 +240,7 @@ export default function ClientPanel({
   function handleChatSubmit(e: React.FormEvent) {
     e.preventDefault();
     const text = chatText.trim();
-    if (!text) return;
+    if (!text || !wedding) return;
     onSendClientMessage(wedding.couple, text, wedding.clientPhone, wedding.clientEmail);
     setChatText('');
     showToast('Message sent to your studio!');
