@@ -304,13 +304,6 @@ export default function StudioDashboard({
                   <Plus className="h-3.5 w-3.5" />
                   New Wedding
                 </button>
-                <Link
-                  to="/client"
-                  className="hidden h-9 items-center gap-1.5 rounded-full border border-[#d4af72]/35 bg-[#d4af72]/10 px-4 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#edd4a6] hover:bg-[#d4af72]/20 sm:inline-flex"
-                >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Client Panel
-                </Link>
                 <button
                   type="button"
                   onClick={() => {
