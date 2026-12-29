@@ -273,98 +273,105 @@ export default function StudioDashboard({
         )}
       </AnimatePresence>
 
-      <div className="mx-auto grid min-h-screen max-w-[1440px] lg:grid-cols-[240px_1fr]">
-        {/* Exact Aurelia Sidebar matching screenshot */}
-        <aside className="flex flex-col justify-between border-b border-white/[0.09] bg-[#131318] px-4 py-5 lg:border-b-0 lg:border-r lg:py-7">
-          <div>
-            <Link
-              to="/"
-              className="font-serif-display block px-2 text-[34px] italic leading-none tracking-[-0.03em] text-[#f5f1eb]"
-            >
-              Aurelia
-            </Link>
+      <div className="min-h-screen">
+        {/* Horizontal Editorial Top Navigation (inspired by Image 2) */}
+        <header className="sticky top-0 z-30 border-b border-white/[0.09] bg-[#0b0b0e]/90 backdrop-blur-xl">
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+            {/* Upper Row: Brand + Quick Actions */}
+            <div className="flex flex-wrap items-center justify-between gap-4 py-4">
+              <div className="flex items-center gap-4">
+                <Link
+                  to="/"
+                  className="font-serif-display text-[32px] italic leading-none tracking-[-0.02em] text-[#f5f1eb]"
+                >
+                  Aurelia
+                </Link>
+                <span className="hidden h-4 w-px bg-white/15 sm:block" />
+                <span className="hidden text-[11px] font-medium uppercase tracking-[0.2em] text-[#a59e94] sm:block">
+                  {user.ownerName || user.studioName}
+                </span>
+              </div>
 
-            <nav className="mt-6 flex gap-1.5 overflow-x-auto lg:flex-col lg:gap-1.5">
-              {/* Dashboard */}
-              <button
-                type="button"
-                onClick={() => setActiveTab('dashboard')}
-                className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-[14px] font-semibold transition cursor-pointer ${
-                  activeTab === 'dashboard'
-                    ? 'bg-[#d4af72] text-[#0b0b0e] shadow-sm'
-                    : 'text-[#d4cdc3] hover:bg-white/[0.06]'
-                }`}
-              >
-                <Home className="h-4 w-4" />
-                <span>Dashboard</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingClient(null);
+                    setEditorOpen(true);
+                  }}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] px-4 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0b0b0e] shadow-[0_6px_18px_rgba(212,175,114,0.22)] transition hover:brightness-110 cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  New Wedding
+                </button>
+                <Link
+                  to="/client"
+                  className="hidden h-9 items-center gap-1.5 rounded-full border border-[#d4af72]/35 bg-[#d4af72]/10 px-4 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#edd4a6] hover:bg-[#d4af72]/20 sm:inline-flex"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Client Panel
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onLogout();
+                    navigate('/');
+                  }}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/12 px-3.5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#d97777] transition hover:bg-white/[0.05] cursor-pointer"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Logout</span>
+                </button>
+              </div>
+            </div>
 
-              {/* Prominent + New Wedding button */}
-              <button
-                type="button"
-                onClick={() => {
-                  setEditingClient(null);
-                  setEditorOpen(true);
-                }}
-                className="flex shrink-0 items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-3.5 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_18px_rgba(20,20,20,0.16)] transition hover:brightness-110 cursor-pointer"
-              >
-                <Plus className="h-4 w-4 text-[#e8c896]" />
-                <span>New Wedding</span>
-              </button>
-
-              {navButtons.map((item) => {
-                const Icon = item.icon;
+            {/* Lower Row: Editorial Uppercase Underline Navigation */}
+            <nav className="flex items-center gap-7 overflow-x-auto border-t border-white/[0.06] sm:gap-9">
+              {[
+                { id: 'dashboard' as PanelTab, label: 'Dashboard' },
+                ...navButtons.map((b) => ({
+                  id: b.id,
+                  label: b.label,
+                  badge: b.badge,
+                })),
+              ].map((item) => {
                 const active = activeTab === item.id;
                 return (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => setActiveTab(item.id)}
-                    className={`flex shrink-0 items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-[14px] font-semibold transition cursor-pointer ${
+                    className={`relative shrink-0 whitespace-nowrap py-3.5 text-[11.5px] font-semibold uppercase tracking-[0.22em] transition cursor-pointer ${
                       active
-                        ? 'bg-[#d4af72] text-[#0b0b0e] shadow-sm'
-                        : 'text-[#d4cdc3] hover:bg-white/[0.06]'
+                        ? 'text-[#f5f1eb]'
+                        : 'text-[#8d867b] hover:text-[#d4cdc3]'
                     }`}
                   >
-                    <span className="flex items-center gap-2.5">
-                      <Icon className="h-4 w-4" />
-                      <span>{item.label}</span>
+                    <span className="inline-flex items-center gap-2">
+                      {item.label}
+                      {'badge' in item && item.badge && item.badge > 0 ? (
+                        <span className="rounded-full bg-[#d4af72] px-1.5 py-0.5 text-[9.5px] font-bold tracking-normal text-[#0b0b0e]">
+                          {item.badge}
+                        </span>
+                      ) : null}
                     </span>
-                    {item.badge && item.badge > 0 ? (
-                      <span className="rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                        {item.badge}
-                      </span>
-                    ) : null}
+                    {active && (
+                      <motion.span
+                        layoutId="studioNavUnderline"
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#d4af72]"
+                      />
+                    )}
                   </button>
                 );
               })}
             </nav>
           </div>
-
-          <div className="mt-6 hidden border-t border-white/[0.08] pt-4 lg:block">
-            <div className="px-2">
-              <p className="text-[12px] text-[#8d867b]">Signed in as</p>
-              <p className="truncate text-[14px] font-semibold text-[#f5f1eb]">
-                {user.ownerName || user.studioName}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                onLogout();
-                navigate('/');
-              }}
-              className="mt-3 flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-[14px] font-semibold text-[#d96060] transition hover:bg-[#fdf4f4] cursor-pointer"
-            >
-              <LogOut className="h-4 w-4" />
-              <span>Logout</span>
-            </button>
-          </div>
-        </aside>
+        </header>
 
         {/* Main Content */}
-        <main className="p-5 sm:p-8 lg:p-10">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <main className="mx-auto max-w-[1320px] px-5 py-8 sm:px-8 sm:py-10">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <h1 className="font-serif-display text-[44px] font-normal leading-none tracking-[-0.025em] text-[#f5f1eb]">
               {activeTab === 'dashboard' && 'Dashboard'}
               {activeTab === 'tools' && 'Tools'}
@@ -373,22 +380,13 @@ export default function StudioDashboard({
               {activeTab === 'plans' && 'Plans'}
               {activeTab === 'profile' && 'Profile'}
             </h1>
-            <div className="flex items-center gap-2">
-              <Link
-                to="/client"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#d4af72]/35 bg-[#d4af72]/12 px-4 text-[12.5px] font-semibold text-[#edd4a6] hover:bg-[#d4af72]/20"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                Client Panel
-              </Link>
-              <Link
-                to="/"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#131318] px-4 text-[12.5px] font-semibold text-[#b8b0a5] hover:text-[#f5f1eb]"
-              >
-                <ExternalLink className="h-3.5 w-3.5" />
-                View Website
-              </Link>
-            </div>
+            <Link
+              to="/"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#131318] px-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#b8b0a5] hover:text-[#f5f1eb]"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              View Website
+            </Link>
           </div>
 
           <AnimatePresence mode="wait">

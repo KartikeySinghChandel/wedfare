@@ -157,102 +157,96 @@ export default function ClientPanel({
         )}
       </AnimatePresence>
 
-      <div className="mx-auto grid min-h-screen max-w-[1440px] lg:grid-cols-[248px_1fr]">
-        {/* Client Sidebar */}
-        <aside className="flex flex-col justify-between border-b border-white/[0.09] bg-[#131318] px-4 py-5 lg:border-b-0 lg:border-r lg:py-7">
-          <div>
-            <Link
-              to="/"
-              className="font-serif-display block px-2 text-[34px] italic leading-none tracking-[-0.03em] text-[#f5f1eb]"
-            >
-              Aurelia
-            </Link>
-            <span className="mt-1 inline-flex items-center gap-1 px-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#d4af72]">
-              <Sparkles className="h-3 w-3" /> Client Portal
-            </span>
+      <div className="min-h-screen">
+        {/* Horizontal Editorial Top Navigation (inspired by Image 2) */}
+        <header className="sticky top-0 z-30 border-b border-white/[0.09] bg-[#0b0b0e]/90 backdrop-blur-xl">
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+            <div className="flex flex-wrap items-center justify-between gap-4 py-4">
+              <div className="flex items-center gap-4">
+                <Link
+                  to="/"
+                  className="font-serif-display text-[32px] italic leading-none tracking-[-0.02em] text-[#f5f1eb]"
+                >
+                  Aurelia
+                </Link>
+                <span className="hidden h-4 w-px bg-white/15 sm:block" />
+                <span className="hidden items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#d4af72] sm:inline-flex">
+                  <Sparkles className="h-3 w-3" /> Client Portal
+                </span>
+              </div>
 
-            <nav className="mt-6 flex gap-1.5 overflow-x-auto lg:flex-col">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <select
+                  value={wedding.id}
+                  onChange={(e) => {
+                    setSelectedId(e.target.value);
+                    setScanDone(false);
+                    setPhotoFilter('all');
+                  }}
+                  className="h-9 rounded-full border border-white/[0.14] bg-[#131318] px-3.5 text-[12px] font-medium text-[#f5f1eb] outline-none"
+                >
+                  {weddings.map((w) => (
+                    <option key={w.id} value={w.id}>
+                      {w.couple}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  onClick={() => setQrOpen(true)}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#d4af72]/35 bg-[#d4af72]/12 px-4 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#edd4a6] hover:bg-[#d4af72]/20 cursor-pointer"
+                >
+                  <QrCode className="h-3.5 w-3.5" />
+                  QR Card
+                </button>
+                <Link
+                  to={`/w/${wedding.code}`}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] px-4 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0b0b0e]"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  Guest View
+                </Link>
+              </div>
+            </div>
+
+            <nav className="flex items-center gap-7 overflow-x-auto border-t border-white/[0.06] sm:gap-9">
               {navItems.map((item) => {
-                const Icon = item.icon;
                 const active = tab === item.id;
                 return (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => setTab(item.id)}
-                    className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-[14px] font-semibold transition cursor-pointer ${
+                    className={`relative shrink-0 whitespace-nowrap py-3.5 text-[11.5px] font-semibold uppercase tracking-[0.22em] transition cursor-pointer ${
                       active
-                        ? 'bg-[#d4af72] text-[#0b0b0e] shadow-sm'
-                        : 'text-[#d4cdc3] hover:bg-white/[0.06]'
+                        ? 'text-[#f5f1eb]'
+                        : 'text-[#8d867b] hover:text-[#d4cdc3]'
                     }`}
                   >
-                    <Icon className="h-4 w-4" />
-                    <span>{item.label}</span>
+                    {item.label}
+                    {active && (
+                      <motion.span
+                        layoutId="clientNavUnderline"
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#d4af72]"
+                      />
+                    )}
                   </button>
                 );
               })}
             </nav>
           </div>
-
-          <div className="mt-6 hidden border-t border-white/[0.08] pt-4 lg:block space-y-2">
-            <label className="block px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8d867b]">
-              Preview Client
-            </label>
-            <select
-              value={wedding.id}
-              onChange={(e) => {
-                setSelectedId(e.target.value);
-                setScanDone(false);
-                setPhotoFilter('all');
-              }}
-              className="h-10 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3 text-[13px] font-medium outline-none"
-            >
-              {weddings.map((w) => (
-                <option key={w.id} value={w.id}>
-                  {w.couple}
-                </option>
-              ))}
-            </select>
-            <button
-              type="button"
-              onClick={() => setQrOpen(true)}
-              className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-[#d4af72]/35 bg-[#d4af72]/12 text-[13px] font-semibold text-[#edd4a6] hover:bg-[#d4af72]/20 cursor-pointer"
-            >
-              <QrCode className="h-4 w-4" />
-              Share Guest QR Card
-            </button>
-          </div>
-        </aside>
+        </header>
 
         {/* Main Client Area */}
-        <main className="p-5 sm:p-8 lg:p-10">
-          {/* Header Bar */}
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8d867b]">
-                {watermark.studioName} · {wedding.code}
-              </p>
-              <h1 className="font-serif-display mt-1 text-[42px] font-normal leading-none text-[#f5f1eb]">
-                {wedding.couple}
-              </h1>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setQrOpen(true)}
-                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#d4af72]/35 bg-[#d4af72]/12 px-4 text-[13px] font-semibold text-[#edd4a6] cursor-pointer"
-              >
-                <QrCode className="h-4 w-4" />
-                QR Card
-              </button>
-              <Link
-                to={`/w/${wedding.code}`}
-                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-4 text-[13px] font-semibold text-white"
-              >
-                <ExternalLink className="h-3.5 w-3.5" />
-                Guest View
-              </Link>
-            </div>
+        <main className="mx-auto max-w-[1320px] px-5 py-8 sm:px-8 sm:py-10">
+          <div className="mb-7">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#d4af72]">
+              {watermark.studioName} · {wedding.code}
+            </p>
+            <h1 className="font-serif-display mt-1 text-[44px] font-normal leading-none text-[#f5f1eb]">
+              {wedding.couple}
+            </h1>
           </div>
 
           <AnimatePresence mode="wait">
