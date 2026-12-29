@@ -201,7 +201,7 @@ export default function StudioDashboard({
       },
       watermarkEnabled: true,
       allowDownload: false,
-      driveFolder: `Google Drive / WedFace / ${lead.name.replace(/[^A-Za-z0-9]+/g, '-')}`,
+      driveFolder: `Google Drive / Aurelia / ${lead.name.replace(/[^A-Za-z0-9]+/g, '-')}`,
       driveLink: '',
       guestsNotified: 0,
       photos: weddings[0]?.photos.map((p, i) => ({ ...p, id: `${code}-${i}` })) || [],
@@ -257,7 +257,7 @@ export default function StudioDashboard({
   ];
 
   return (
-    <div className="min-h-screen bg-[#fbfaf8] text-[#1a1a1a]">
+    <div className="min-h-screen bg-[#0b0b0e] text-[#f5f1eb]">
       {/* Toast */}
       <AnimatePresence>
         {toast && (
@@ -265,7 +265,7 @@ export default function StudioDashboard({
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed right-5 top-5 z-50 flex items-center gap-2 rounded-full bg-[#141414] px-5 py-3 text-[13px] font-medium text-white shadow-xl"
+            className="fixed right-5 top-5 z-50 flex items-center gap-2 rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-5 py-3 text-[13px] font-medium text-white shadow-xl"
           >
             <CheckCircle2 className="h-4 w-4 text-[#e8c896]" />
             <span>{toast}</span>
@@ -274,14 +274,14 @@ export default function StudioDashboard({
       </AnimatePresence>
 
       <div className="mx-auto grid min-h-screen max-w-[1440px] lg:grid-cols-[240px_1fr]">
-        {/* Exact WedFace Sidebar matching screenshot */}
-        <aside className="flex flex-col justify-between border-b border-[#efeae6] bg-white px-4 py-5 lg:border-b-0 lg:border-r lg:py-7">
+        {/* Exact Aurelia Sidebar matching screenshot */}
+        <aside className="flex flex-col justify-between border-b border-white/[0.09] bg-[#131318] px-4 py-5 lg:border-b-0 lg:border-r lg:py-7">
           <div>
             <Link
               to="/"
-              className="font-serif-display block px-2 text-[34px] italic leading-none tracking-[-0.03em] text-[#141414]"
+              className="font-serif-display block px-2 text-[34px] italic leading-none tracking-[-0.03em] text-[#f5f1eb]"
             >
-              WedFace
+              Aurelia
             </Link>
 
             <nav className="mt-6 flex gap-1.5 overflow-x-auto lg:flex-col lg:gap-1.5">
@@ -291,8 +291,8 @@ export default function StudioDashboard({
                 onClick={() => setActiveTab('dashboard')}
                 className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-[14px] font-semibold transition cursor-pointer ${
                   activeTab === 'dashboard'
-                    ? 'bg-[#141414] text-white shadow-sm'
-                    : 'text-[#3a3a3a] hover:bg-[#f6f3ef]'
+                    ? 'bg-[#d4af72] text-[#0b0b0e] shadow-sm'
+                    : 'text-[#d4cdc3] hover:bg-white/[0.06]'
                 }`}
               >
                 <Home className="h-4 w-4" />
@@ -306,7 +306,7 @@ export default function StudioDashboard({
                   setEditingClient(null);
                   setEditorOpen(true);
                 }}
-                className="flex shrink-0 items-center gap-2.5 rounded-xl bg-[#141414] px-3.5 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_18px_rgba(20,20,20,0.16)] transition hover:bg-[#2a2a2a] cursor-pointer"
+                className="flex shrink-0 items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-3.5 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_18px_rgba(20,20,20,0.16)] transition hover:brightness-110 cursor-pointer"
               >
                 <Plus className="h-4 w-4 text-[#e8c896]" />
                 <span>New Wedding</span>
@@ -322,8 +322,8 @@ export default function StudioDashboard({
                     onClick={() => setActiveTab(item.id)}
                     className={`flex shrink-0 items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-[14px] font-semibold transition cursor-pointer ${
                       active
-                        ? 'bg-[#141414] text-white shadow-sm'
-                        : 'text-[#3a3a3a] hover:bg-[#f6f3ef]'
+                        ? 'bg-[#d4af72] text-[#0b0b0e] shadow-sm'
+                        : 'text-[#d4cdc3] hover:bg-white/[0.06]'
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
@@ -341,10 +341,10 @@ export default function StudioDashboard({
             </nav>
           </div>
 
-          <div className="mt-6 hidden border-t border-[#f0ebe6] pt-4 lg:block">
+          <div className="mt-6 hidden border-t border-white/[0.08] pt-4 lg:block">
             <div className="px-2">
-              <p className="text-[12px] text-[#8a847c]">Signed in as</p>
-              <p className="truncate text-[14px] font-semibold text-[#141414]">
+              <p className="text-[12px] text-[#8d867b]">Signed in as</p>
+              <p className="truncate text-[14px] font-semibold text-[#f5f1eb]">
                 {user.ownerName || user.studioName}
               </p>
             </div>
@@ -365,7 +365,7 @@ export default function StudioDashboard({
         {/* Main Content */}
         <main className="p-5 sm:p-8 lg:p-10">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <h1 className="font-serif-display text-[44px] font-normal leading-none tracking-[-0.025em] text-[#141414]">
+            <h1 className="font-serif-display text-[44px] font-normal leading-none tracking-[-0.025em] text-[#f5f1eb]">
               {activeTab === 'dashboard' && 'Dashboard'}
               {activeTab === 'tools' && 'Tools'}
               {activeTab === 'leads' && 'Leads'}
@@ -376,14 +376,14 @@ export default function StudioDashboard({
             <div className="flex items-center gap-2">
               <Link
                 to="/client"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#e3d2b9] bg-[#fff8f0] px-4 text-[12.5px] font-semibold text-[#7a5c28] hover:bg-[#f7ead6]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#d4af72]/35 bg-[#d4af72]/12 px-4 text-[12.5px] font-semibold text-[#edd4a6] hover:bg-[#d4af72]/20"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 Client Panel
               </Link>
               <Link
                 to="/"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#e6e1db] bg-white px-4 text-[12.5px] font-semibold text-[#5e5954] hover:text-[#141414]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#131318] px-4 text-[12.5px] font-semibold text-[#b8b0a5] hover:text-[#f5f1eb]"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 View Website
@@ -411,19 +411,19 @@ export default function StudioDashboard({
                   ].map((s) => (
                     <div
                       key={s.label}
-                      className="rounded-2xl border border-[#efeae6] bg-white p-4 shadow-[0_8px_24px_rgba(40,24,16,0.03)]"
+                      className="rounded-2xl border border-white/[0.09] bg-[#131318] p-4 shadow-[0_8px_24px_rgba(40,24,16,0.03)]"
                     >
-                      <p className="text-[12px] font-medium text-[#8a847c]">{s.label}</p>
-                      <p className="font-serif-display mt-1 text-[34px] leading-none text-[#141414]">
+                      <p className="text-[12px] font-medium text-[#8d867b]">{s.label}</p>
+                      <p className="font-serif-display mt-1 text-[34px] leading-none text-[#f5f1eb]">
                         {s.value}
                       </p>
-                      <p className="mt-1 text-[11.5px] text-[#6f6a64]">{s.sub}</p>
+                      <p className="mt-1 text-[11.5px] text-[#a59e94]">{s.sub}</p>
                     </div>
                   ))}
                 </div>
 
                 {/* Search + Client List */}
-                <div className="rounded-[22px] border border-[#efeae6] bg-white p-5 shadow-[0_14px_38px_rgba(40,24,16,0.04)] sm:p-6">
+                <div className="rounded-[22px] border border-white/[0.09] bg-[#131318] p-5 shadow-[0_14px_38px_rgba(40,24,16,0.04)] sm:p-6">
                   <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                     <div className="relative flex-1 min-w-[220px]">
                       <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a39d96]" />
@@ -431,7 +431,7 @@ export default function StudioDashboard({
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Search client name, city, or wedding code…"
-                        className="h-10 w-full rounded-full border border-[#ebe6e0] bg-[#faf8f6] pl-10 pr-4 text-[13.5px] outline-none focus:border-[#1b1b1b] focus:bg-white"
+                        className="h-10 w-full rounded-full border border-white/[0.09] bg-[#101015] pl-10 pr-4 text-[13.5px] outline-none focus:border-[#d4af72] focus:bg-[#131318]"
                       />
                     </div>
                     <button
@@ -440,7 +440,7 @@ export default function StudioDashboard({
                         setEditingClient(null);
                         setEditorOpen(true);
                       }}
-                      className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#141414] px-5 text-[13.5px] font-semibold text-white hover:bg-[#2c2c2c] cursor-pointer"
+                      className="inline-flex h-10 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-5 text-[13.5px] font-semibold text-white hover:brightness-110 cursor-pointer"
                     >
                       <Plus className="h-4 w-4" />
                       Add Client
@@ -453,7 +453,7 @@ export default function StudioDashboard({
                       return (
                         <div
                           key={w.id}
-                          className="rounded-2xl border border-[#efeae6] bg-[#faf8f6]/55 p-4 transition hover:bg-[#faf8f6]"
+                          className="rounded-2xl border border-white/[0.09] bg-[#16161d]/80 p-4 transition hover:bg-[#101015]"
                         >
                           <div className="flex flex-wrap items-start justify-between gap-4">
                             <div className="flex items-start gap-4">
@@ -464,24 +464,24 @@ export default function StudioDashboard({
                               />
                               <div>
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <h3 className="text-[16.5px] font-semibold text-[#141414]">
+                                  <h3 className="text-[16.5px] font-semibold text-[#f5f1eb]">
                                     {w.couple}
                                   </h3>
-                                  <span className="rounded-full bg-[#fff8f0] px-2.5 py-0.5 text-[11px] font-semibold text-[#9f7942] border border-[#efe2cf]">
+                                  <span className="rounded-full bg-[#d4af72]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#d4af72] border border-[#d4af72]/30">
                                     {w.stage}
                                   </span>
                                 </div>
-                                <p className="text-[12.5px] text-[#7a746c]">
+                                <p className="text-[12.5px] text-[#9c958b]">
                                   {w.eventType} · {w.city} · {w.date} · {w.photoCount} photos
                                 </p>
                                 <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
-                                  <span className="rounded-full border border-[#e6e1db] bg-white px-2.5 py-0.5 font-semibold text-[#1b1b1b]">
+                                  <span className="rounded-full border border-white/[0.12] bg-[#131318] px-2.5 py-0.5 font-semibold text-[#edd4a6]">
                                     Code: {w.code}
                                   </span>
-                                  <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 font-medium text-[#5e5954] border border-[#e6e1db]">
+                                  <span className="inline-flex items-center gap-1 rounded-full bg-[#131318] px-2.5 py-0.5 font-medium text-[#b8b0a5] border border-white/[0.12]">
                                     <Lock className="h-2.5 w-2.5" /> PIN: {w.pin}
                                   </span>
-                                  <span className="font-medium text-[#5e5954]">
+                                  <span className="font-medium text-[#b8b0a5]">
                                     Paid {formatINR(w.paidAmount)} / {formatINR(w.packageAmount)}
                                     {due > 0 && (
                                       <span className="ml-1 text-[#b4392e]">
@@ -500,12 +500,12 @@ export default function StudioDashboard({
                                   setEditingClient(w);
                                   setEditorOpen(true);
                                 }}
-                                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#141414] px-3.5 text-[12.5px] font-semibold text-white hover:bg-[#2c2c2c] cursor-pointer"
+                                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-3.5 text-[12.5px] font-semibold text-white hover:brightness-110 cursor-pointer"
                               >
                                 <Palette className="h-3.5 w-3.5 text-[#e8c896]" />
                                 Edit & Design Cover
                               </button>
-                              <label className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#e6e1db] bg-white px-3.5 text-[12.5px] font-semibold text-[#1b1b1b] hover:bg-[#f6f3ef]">
+                              <label className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#131318] px-3.5 text-[12.5px] font-semibold text-[#edd4a6] hover:bg-white/[0.06]">
                                 <UploadCloud className="h-3.5 w-3.5" />
                                 Upload photos
                                 <input
@@ -519,7 +519,7 @@ export default function StudioDashboard({
                               <button
                                 type="button"
                                 onClick={() => setQrWedding(w)}
-                                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#e3d2b9] bg-[#fff8f0] px-3.5 text-[12.5px] font-semibold text-[#7a5c28] hover:bg-[#f7ead6] cursor-pointer"
+                                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#d4af72]/35 bg-[#d4af72]/12 px-3.5 text-[12.5px] font-semibold text-[#edd4a6] hover:bg-[#d4af72]/20 cursor-pointer"
                               >
                                 <QrCode className="h-3.5 w-3.5" />
                                 QR Code
@@ -532,13 +532,13 @@ export default function StudioDashboard({
                                     .catch(() => {});
                                   showToast(`Copied guest link for ${w.code}`);
                                 }}
-                                className="inline-flex h-9 items-center gap-1 rounded-full border border-[#e6e1db] bg-white px-3 text-[12.5px] font-medium text-[#1b1b1b] cursor-pointer"
+                                className="inline-flex h-9 items-center gap-1 rounded-full border border-white/[0.12] bg-[#131318] px-3 text-[12.5px] font-medium text-[#edd4a6] cursor-pointer"
                               >
                                 <Copy className="h-3.5 w-3.5" />
                               </button>
                               <Link
                                 to={`/w/${w.code}`}
-                                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#e6e1db] bg-white px-3.5 text-[12.5px] font-semibold text-[#1b1b1b] hover:bg-[#f6f3ef]"
+                                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#131318] px-3.5 text-[12.5px] font-semibold text-[#edd4a6] hover:bg-white/[0.06]"
                               >
                                 <ExternalLink className="h-3.5 w-3.5" />
                                 Album
@@ -547,7 +547,7 @@ export default function StudioDashboard({
                           </div>
 
                           {/* Drive Link + Download Permission Switch right below each client */}
-                          <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-[#ebe6e0] pt-3">
+                          <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-white/[0.09] pt-3">
                             <button
                               type="button"
                               onClick={() => toggleClientDownload(w.id)}
@@ -570,14 +570,14 @@ export default function StudioDashboard({
                                 }`}
                               >
                                 <span
-                                  className={`inline-block h-3 w-3 transform rounded-full bg-white transition ${
+                                  className={`inline-block h-3 w-3 transform rounded-full bg-[#131318] transition ${
                                     w.allowDownload ? 'translate-x-3.5' : 'translate-x-0.5'
                                   }`}
                                 />
                               </span>
                             </button>
 
-                            <HardDrive className="ml-1 h-4 w-4 shrink-0 text-[#a88248]" />
+                            <HardDrive className="ml-1 h-4 w-4 shrink-0 text-[#d4af72]" />
                             <input
                               value={inlineDriveMap[w.id] ?? w.driveLink}
                               onChange={(e) =>
@@ -587,12 +587,12 @@ export default function StudioDashboard({
                                 }))
                               }
                               placeholder="Paste this client's Google Drive link (https://drive.google.com/...)"
-                              className="h-9 flex-1 min-w-[200px] rounded-xl border border-[#e6e1db] bg-white px-3 text-[12.5px] outline-none focus:border-[#1b1b1b]"
+                              className="h-9 flex-1 min-w-[200px] rounded-xl border border-white/[0.12] bg-[#131318] px-3 text-[12.5px] outline-none focus:border-[#d4af72]"
                             />
                             <button
                               type="button"
                               onClick={() => saveInlineDriveLink(w.id)}
-                              className="h-9 rounded-xl bg-[#141414] px-3.5 text-[12px] font-semibold text-white hover:bg-[#2c2c2c] cursor-pointer"
+                              className="h-9 rounded-xl bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-3.5 text-[12px] font-semibold text-white hover:brightness-110 cursor-pointer"
                             >
                               Save Drive Link
                             </button>
@@ -601,7 +601,7 @@ export default function StudioDashboard({
                                 href={w.driveLink}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex h-9 items-center gap-1 rounded-xl border border-[#e6e1db] bg-white px-3 text-[12px] font-semibold text-[#1b1b1b]"
+                                className="inline-flex h-9 items-center gap-1 rounded-xl border border-white/[0.12] bg-[#131318] px-3 text-[12px] font-semibold text-[#edd4a6]"
                               >
                                 Open
                               </a>
@@ -610,11 +610,11 @@ export default function StudioDashboard({
 
                           {uploadingForId === w.id && (
                             <div className="mt-3">
-                              <div className="flex justify-between text-[11.5px] font-medium text-[#6f6a64]">
+                              <div className="flex justify-between text-[11.5px] font-medium text-[#a59e94]">
                                 <span>Applying logo watermark & backing up to Drive…</span>
                                 <span>{uploadProgress}%</span>
                               </div>
-                              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#ebe6e0]">
+                              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#131318]/[0.08]">
                                 <div
                                   className="h-full rounded-full bg-[#141414] transition-all"
                                   style={{ width: `${uploadProgress}%` }}
@@ -683,22 +683,22 @@ export default function StudioDashboard({
                 exit={{ opacity: 0, y: -10 }}
                 className="space-y-4"
               >
-                <div className="rounded-[22px] border border-[#efeae6] bg-white p-6">
-                  <h3 className="text-[16px] font-semibold text-[#141414]">
+                <div className="rounded-[22px] border border-white/[0.09] bg-[#131318] p-6">
+                  <h3 className="text-[16px] font-semibold text-[#f5f1eb]">
                     Connected Drive · {user.email}
                   </h3>
-                  <p className="mt-1 text-[13.5px] text-[#7a746c]">
+                  <p className="mt-1 text-[13.5px] text-[#9c958b]">
                     Each client album stores its own Google Drive folder link below so couples can download directly.
                   </p>
                 </div>
                 <div className="grid gap-4 md:grid-cols-2">
                   {weddings.map((w) => (
-                    <div key={w.id} className="rounded-2xl border border-[#efeae6] bg-white p-5">
+                    <div key={w.id} className="rounded-2xl border border-white/[0.09] bg-[#131318] p-5">
                       <div className="flex items-center justify-between">
-                        <h4 className="font-semibold text-[#141414]">{w.couple}</h4>
-                        <span className="text-[11.5px] text-[#8a847c]">{w.photoCount} photos</span>
+                        <h4 className="font-semibold text-[#f5f1eb]">{w.couple}</h4>
+                        <span className="text-[11.5px] text-[#8d867b]">{w.photoCount} photos</span>
                       </div>
-                      <p className="mt-1 truncate text-[12px] text-[#7a746c]">
+                      <p className="mt-1 truncate text-[12px] text-[#9c958b]">
                         {w.driveLink || 'No Google Drive link attached yet'}
                       </p>
                       <div className="mt-3 flex gap-2">
@@ -708,7 +708,7 @@ export default function StudioDashboard({
                             setEditingClient(w);
                             setEditorOpen(true);
                           }}
-                          className="rounded-full bg-[#141414] px-4 py-1.5 text-[12px] font-semibold text-white cursor-pointer"
+                          className="rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-4 py-1.5 text-[12px] font-semibold text-white cursor-pointer"
                         >
                           Manage Drive Link
                         </button>
@@ -717,7 +717,7 @@ export default function StudioDashboard({
                             href={w.driveLink}
                             target="_blank"
                             rel="noreferrer"
-                            className="rounded-full border border-[#e6e1db] px-4 py-1.5 text-[12px] font-semibold text-[#1b1b1b]"
+                            className="rounded-full border border-white/[0.12] px-4 py-1.5 text-[12px] font-semibold text-[#edd4a6]"
                           >
                             Open Drive
                           </a>
@@ -745,23 +745,23 @@ export default function StudioDashboard({
                       key={plan.id}
                       className={`flex flex-col justify-between rounded-[20px] border p-5 ${
                         isCurrent
-                          ? 'border-[#141414] bg-[#fff8f0]'
-                          : 'border-[#efeae6] bg-white'
+                          ? 'border-[#141414] bg-[#d4af72]/12'
+                          : 'border-white/[0.09] bg-[#131318]'
                       }`}
                     >
                       <div>
                         <div className="flex items-center justify-between">
-                          <h3 className="text-[15px] font-semibold text-[#141414]">{plan.name}</h3>
+                          <h3 className="text-[15px] font-semibold text-[#f5f1eb]">{plan.name}</h3>
                           {isCurrent && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-[#141414] px-2 py-0.5 text-[10px] font-semibold text-white">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-2 py-0.5 text-[10px] font-semibold text-white">
                               <Sparkles className="h-2.5 w-2.5" /> Active
                             </span>
                           )}
                         </div>
-                        <p className="font-serif-display mt-2 text-[38px] leading-none text-[#141414]">
+                        <p className="font-serif-display mt-2 text-[38px] leading-none text-[#f5f1eb]">
                           {plan.price}
                         </p>
-                        <p className="mt-1 text-[12px] text-[#6f6a64]">
+                        <p className="mt-1 text-[12px] text-[#a59e94]">
                           {plan.subtitle} · {plan.period}
                         </p>
                       </div>
@@ -772,7 +772,7 @@ export default function StudioDashboard({
                           onUpdateUser({ ...user, planId: plan.id });
                           showToast(`Switched plan to ${plan.name}`);
                         }}
-                        className="mt-5 h-10 w-full rounded-full border border-[#141414] bg-[#141414] text-[13px] font-semibold text-white disabled:bg-transparent disabled:text-[#141414] cursor-pointer disabled:cursor-default"
+                        className="mt-5 h-10 w-full rounded-full border border-[#141414] bg-[#d4af72] text-[#0b0b0e] text-[13px] font-semibold text-white disabled:bg-transparent disabled:text-[#f5f1eb] cursor-pointer disabled:cursor-default"
                       >
                         {isCurrent ? 'Current plan' : 'Switch plan'}
                       </button>
@@ -790,86 +790,86 @@ export default function StudioDashboard({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 onSubmit={handleSaveProfile}
-                className="max-w-2xl space-y-4 rounded-[22px] border border-[#efeae6] bg-white p-6 sm:p-7"
+                className="max-w-2xl space-y-4 rounded-[22px] border border-white/[0.09] bg-[#131318] p-6 sm:p-7"
               >
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       Studio Name
                     </label>
                     <input
                       value={pStudio}
                       onChange={(e) => setPStudio(e.target.value)}
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14px] outline-none"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3.5 text-[14px] outline-none"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       Owner Name
                     </label>
                     <input
                       value={pOwner}
                       onChange={(e) => setPOwner(e.target.value)}
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14px] outline-none"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3.5 text-[14px] outline-none"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       Email / Gmail
                     </label>
                     <input
                       type="email"
                       value={pEmail}
                       onChange={(e) => setPEmail(e.target.value)}
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14px] outline-none"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3.5 text-[14px] outline-none"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       WhatsApp Number
                     </label>
                     <input
                       value={pPhone}
                       onChange={(e) => setPPhone(e.target.value)}
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14px] outline-none"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3.5 text-[14px] outline-none"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       City
                     </label>
                     <input
                       value={pCity}
                       onChange={(e) => setPCity(e.target.value)}
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14px] outline-none"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3.5 text-[14px] outline-none"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       Instagram Username
                     </label>
                     <input
                       value={pInsta}
                       onChange={(e) => setPInsta(e.target.value.replace(/^@/, ''))}
                       placeholder="yourstudio"
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14px] outline-none"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3.5 text-[14px] outline-none"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                  <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                     Studio Bio
                   </label>
                   <textarea
                     rows={3}
                     value={pBio}
                     onChange={(e) => setPBio(e.target.value)}
-                    className="w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] p-3.5 text-[14px] outline-none"
+                    className="w-full rounded-xl border border-white/[0.12] bg-[#101015] p-3.5 text-[14px] outline-none"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="rounded-full bg-[#141414] px-7 py-2.5 text-[14px] font-semibold text-white hover:bg-[#2d2d2d] cursor-pointer"
+                  className="rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-7 py-2.5 text-[14px] font-semibold text-white hover:brightness-110 cursor-pointer"
                 >
                   Save Profile
                 </button>

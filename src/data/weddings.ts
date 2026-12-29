@@ -126,8 +126,8 @@ export interface StudioUser {
 }
 
 export const INITIAL_WATERMARK: WatermarkSettings = {
-  studioName: 'AARAV FILMS',
-  subtext: 'Luxury Wedding Stories',
+  studioName: 'AURELIA ATELIER',
+  subtext: 'Bespoke Wedding Stories',
   position: 'bottom-right',
   xPct: 84,
   yPct: 84,

@@ -1,53 +1,47 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-editorial: "Newsreader", Georgia, serif;
   --font-display: "Playfair Display", Georgia, serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  --color-ivory: #fbfaf8;
-  --color-alabaster: #faf8f6;
-  --color-sand: #efeae6;
-  --color-sand-deep: #e6e1db;
-  --color-ink: #141414;
-  --color-charcoal: #1b1b1b;
-  --color-muted: #6f6a64;
-  --color-subtle: #8a847c;
-  --color-champagne: #fff8f0;
-  --color-gold: #c8a26a;
-  --color-gold-dark: #9f7942;
-  --color-blush: rgba(243, 214, 214, 0.58);
-  --color-lavender: rgba(226, 214, 242, 0.48);
+  --color-obsidian: #0b0b0e;
+  --color-surface: #131318;
+  --color-surface-2: #191920;
+  --color-ivory: #f5f1eb;
+  --color-champagne: #d4af72;
+  --color-champagne-light: #edd4a6;
 }
 
 :root {
-  color-scheme: light;
-  background-color: #fbfaf8;
-  color: #1a1a1a;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+  background-color: #0b0b0e;
+  color: #f5f1eb;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: #0b0b0e;
 }
 
 body {
   margin: 0;
   background:
-    radial-gradient(920px 520px at 50% 8%, rgba(243, 214, 214, 0.55), transparent 70%),
-    radial-gradient(720px 420px at 80% 0%, rgba(226, 214, 242, 0.45), transparent 68%),
-    radial-gradient(640px 380px at 14% 26%, rgba(245, 232, 210, 0.42), transparent 68%),
-    #fbfaf8;
-  color: #1a1a1a;
+    radial-gradient(1000px 560px at 50% -6%, rgba(212, 175, 114, 0.14), transparent 70%),
+    radial-gradient(680px 420px at 85% 18%, rgba(168, 128, 86, 0.08), transparent 65%),
+    radial-gradient(720px 480px at 12% 38%, rgba(120, 108, 148, 0.07), transparent 68%),
+    #0b0b0e;
+  color: #f5f1eb;
   min-height: 100vh;
   overflow-x: hidden;
 }
 
 .font-serif-display {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
 }
 
 .font-editorial {
@@ -55,12 +49,23 @@ body {
 }
 
 .gold-shimmer {
-  background: linear-gradient(110deg, #1b1b1b 20%, #a88248 48%, #1b1b1b 78%);
-  background-size: 220% auto;
+  background: linear-gradient(110deg, #f5e6c8 15%, #d4af72 45%, #fff5e1 62%, #b89150 85%);
+  background-size: 240% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmer 7s linear infinite;
+  animation: shimmer 6.5s linear infinite;
+}
+
+.luxury-card {
+  background: linear-gradient(180deg, rgba(25, 25, 32, 0.92), rgba(18, 18, 23, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+}
+
+.luxury-gold-border {
+  border: 1px solid rgba(212, 175, 114, 0.34);
+  box-shadow: 0 0 0 1px rgba(212, 175, 114, 0.08), 0 28px 70px rgba(0, 0, 0, 0.52);
 }
 
 @keyframes shimmer {
@@ -76,7 +81,7 @@ body {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 38s linear infinite;
+  animation: marquee 36s linear infinite;
 }
 
 .animate-marquee:hover {
@@ -84,9 +89,9 @@ body {
 }
 
 @keyframes scanline {
-  0% { top: 8%; opacity: 0.2; }
+  0% { top: 8%; opacity: 0.25; }
   50% { top: 88%; opacity: 1; }
-  100% { top: 8%; opacity: 0.2; }
+  100% { top: 8%; opacity: 0.25; }
 }
 
 .animate-scanline {
@@ -94,26 +99,26 @@ body {
 }
 
 @keyframes floatSlow {
-  0%, 100% { transform: translateY(0px) rotate(var(--tw-rotate, 0deg)); }
-  50% { transform: translateY(-10px) rotate(var(--tw-rotate, 0deg)); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
 }
 
 .animate-float-slow {
-  animation: floatSlow 6.5s ease-in-out infinite;
+  animation: floatSlow 6s ease-in-out infinite;
 }
 
-/* Custom subtle scrollbars */
+/* Dark Obsidian Scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #fbfaf8;
+  background: #0b0b0e;
 }
 ::-webkit-scrollbar-thumb {
-  background: #dcd5ce;
+  background: #2b2b35;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #bfb5ab;
+  background: #d4af72;
 }

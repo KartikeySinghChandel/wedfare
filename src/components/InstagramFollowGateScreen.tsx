@@ -73,9 +73,9 @@ export default function InstagramFollowGateScreen({
       initial={{ opacity: 0, y: 20, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full max-w-[460px] rounded-[28px] border border-[#efeae6] bg-white p-7 text-center shadow-[0_32px_80px_rgba(40,24,16,0.09)] sm:p-9"
+      className="w-full max-w-[460px] rounded-[28px] border border-white/[0.09] bg-[#131318] p-7 text-center shadow-[0_32px_80px_rgba(40,24,16,0.09)] sm:p-9"
     >
-      <div className="inline-flex items-center gap-1.5 rounded-full border border-[#efe2cf] bg-[#fff8f0] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#9f7942]">
+      <div className="inline-flex items-center gap-1.5 rounded-full border border-[#d4af72]/30 bg-[#d4af72]/12 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#d4af72]">
         <Sparkles className="h-3 w-3" />
         Required Step
       </div>
@@ -84,12 +84,12 @@ export default function InstagramFollowGateScreen({
         <IgIcon className="h-8 w-8" />
       </div>
 
-      <h2 className="font-serif-display mt-5 text-[40px] font-normal leading-[1] tracking-[-0.025em] text-[#141414]">
+      <h2 className="font-serif-display mt-5 text-[40px] font-normal leading-[1] tracking-[-0.025em] text-[#f5f1eb]">
         Follow us to continue
       </h2>
-      <p className="mt-2.5 text-[14px] leading-relaxed text-[#6f6a64]">
+      <p className="mt-2.5 text-[14px] leading-relaxed text-[#a59e94]">
         {userName ? `Welcome, ${userName}! ` : ''}Before viewing {targetLabel}, you must follow{' '}
-        <strong className="text-[#141414]">@{handle}</strong> on Instagram.
+        <strong className="text-[#f5f1eb]">@{handle}</strong> on Instagram.
       </p>
 
       <div className="mt-6 space-y-3 text-left">
@@ -111,8 +111,8 @@ export default function InstagramFollowGateScreen({
         </a>
 
         {/* Step 2: Enter their handle */}
-        <div className="rounded-2xl border border-[#efeae6] bg-[#faf8f6] p-3.5 space-y-2.5">
-          <label className="block text-[12px] font-semibold text-[#5e5954]">
+        <div className="rounded-2xl border border-white/[0.09] bg-[#101015] p-3.5 space-y-2.5">
+          <label className="block text-[12px] font-semibold text-[#b8b0a5]">
             2. Your Instagram username (to confirm)
           </label>
           <input
@@ -124,10 +124,10 @@ export default function InstagramFollowGateScreen({
               setError('');
             }}
             placeholder="@your_instagram_id"
-            className="h-10 w-full rounded-xl border border-[#e6e1db] bg-white px-3.5 text-[13.5px] outline-none focus:border-[#141414] disabled:bg-[#f2ede8] disabled:text-[#a39d96]"
+            className="h-10 w-full rounded-xl border border-white/[0.12] bg-[#131318] px-3.5 text-[13.5px] outline-none focus:border-[#d4af72] disabled:bg-white/[0.05] disabled:text-[#a39d96]"
           />
 
-          <label className="flex cursor-pointer items-start gap-2.5 text-[12.5px] leading-snug text-[#5e5954]">
+          <label className="flex cursor-pointer items-start gap-2.5 text-[12.5px] leading-snug text-[#b8b0a5]">
             <input
               type="checkbox"
               disabled={!clickedFollow}
@@ -136,7 +136,7 @@ export default function InstagramFollowGateScreen({
                 setConfirmed(e.target.checked);
                 setError('');
               }}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-[#141414] disabled:opacity-40"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#d4af72] disabled:opacity-40"
             />
             <span>
               I confirm that I have followed <strong>@{handle}</strong> on Instagram.
@@ -153,7 +153,7 @@ export default function InstagramFollowGateScreen({
           type="button"
           disabled={!canProceed || verifying}
           onClick={handleProceed}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#141414] text-[14.5px] font-semibold text-white transition hover:bg-[#2c2c2c] disabled:bg-[#e9e4de] disabled:text-[#9c958d] cursor-pointer disabled:cursor-not-allowed"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#d4af72] text-[#0b0b0e] text-[14.5px] font-semibold text-white transition hover:brightness-110 disabled:bg-white/[0.08] disabled:text-[#9c958d] cursor-pointer disabled:cursor-not-allowed"
         >
           {verifying ? (
             <>Verifying follow…</>
@@ -175,7 +175,7 @@ export default function InstagramFollowGateScreen({
       {!embedded && (
         <Link
           to="/"
-          className="mt-5 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#8a847c] hover:text-[#141414]"
+          className="mt-5 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#8d867b] hover:text-[#f5f1eb]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to home
@@ -189,7 +189,7 @@ export default function InstagramFollowGateScreen({
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#fbfaf8] px-5 py-12 text-[#1a1a1a]">
+    <div className="flex min-h-screen items-center justify-center bg-[#0b0b0e] px-5 py-12 text-[#f5f1eb]">
       {card}
     </div>
   );

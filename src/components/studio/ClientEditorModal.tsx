@@ -118,7 +118,7 @@ export default function ClientEditorModal({
       allowDownload,
       driveFolder:
         initial?.driveFolder ||
-        `Google Drive / WedFace / ${safeCouple.replace(/[^A-Za-z0-9]+/g, '-')}`,
+        `Google Drive / Aurelia / ${safeCouple.replace(/[^A-Za-z0-9]+/g, '-')}`,
       driveLink: driveLink.trim(),
       rawDriveLink: rawDriveLink.trim(),
       videoLink: videoLink.trim(),
@@ -162,29 +162,29 @@ export default function ClientEditorModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             onSubmit={handleSubmit}
-            className="flex max-h-[92vh] w-full max-w-[820px] flex-col overflow-hidden rounded-[26px] border border-[#efeae6] bg-white shadow-2xl"
+            className="flex max-h-[92vh] w-full max-w-[820px] flex-col overflow-hidden rounded-[26px] border border-white/[0.09] bg-[#131318] shadow-2xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#f0ebe6] px-6 py-4">
+            <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-4">
               <div>
-                <h2 className="font-serif-display text-[32px] leading-none text-[#141414]">
+                <h2 className="font-serif-display text-[32px] leading-none text-[#f5f1eb]">
                   {isNew ? 'New Client & Wedding' : `Edit ${initial?.couple}`}
                 </h2>
-                <p className="mt-0.5 text-[12.5px] text-[#8a847c]">
+                <p className="mt-0.5 text-[12.5px] text-[#8d867b]">
                   Client details, album cover designer, and Google Drive link in one place.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#f4f0ec] cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-white/[0.07] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Inner Tabs */}
-            <div className="flex gap-1.5 border-b border-[#f0ebe6] bg-[#faf8f6] px-6 py-2.5">
+            <div className="flex gap-1.5 border-b border-white/[0.08] bg-[#101015] px-6 py-2.5">
               {[
                 { id: 'details' as const, label: '1. Client Details', icon: User },
                 { id: 'cover' as const, label: '2. Album Cover Design', icon: Palette },
@@ -198,8 +198,8 @@ export default function ClientEditorModal({
                     onClick={() => setTab(t.id)}
                     className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-semibold transition cursor-pointer ${
                       tab === t.id
-                        ? 'bg-[#1b1b1b] text-white'
-                        : 'text-[#6f6a64] hover:bg-white hover:text-[#141414]'
+                        ? 'bg-[#d4af72] text-[#0b0b0e]'
+                        : 'text-[#a59e94] hover:bg-white hover:text-[#f5f1eb]'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -214,7 +214,7 @@ export default function ClientEditorModal({
               {tab === 'details' && (
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="sm:col-span-2">
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       Couple / Client Name *
                     </label>
                     <input
@@ -230,22 +230,22 @@ export default function ClientEditorModal({
                         }
                       }}
                       placeholder="e.g. Nisha & Aarav"
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14.5px] outline-none focus:border-[#1b1b1b] focus:bg-white"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3.5 text-[14.5px] outline-none focus:border-[#d4af72] focus:bg-[#131318]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       Phone / WhatsApp
                     </label>
                     <input
                       value={clientPhone}
                       onChange={(e) => setClientPhone(e.target.value)}
                       placeholder="+91 98765 43210"
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14px] outline-none focus:border-[#1b1b1b]"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3.5 text-[14px] outline-none focus:border-[#d4af72]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       Client Email / Gmail
                     </label>
                     <input
@@ -253,11 +253,11 @@ export default function ClientEditorModal({
                       value={clientEmail}
                       onChange={(e) => setClientEmail(e.target.value)}
                       placeholder="client@gmail.com"
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14px] outline-none focus:border-[#1b1b1b]"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3.5 text-[14px] outline-none focus:border-[#d4af72]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       Event Type
                     </label>
                     <select
@@ -265,7 +265,7 @@ export default function ClientEditorModal({
                       onChange={(e) =>
                         setEventType(e.target.value as WeddingRecord['eventType'])
                       }
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3 text-[14px] outline-none"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3 text-[14px] outline-none"
                     >
                       <option>Wedding</option>
                       <option>Pre-Wedding</option>
@@ -276,13 +276,13 @@ export default function ClientEditorModal({
                     </select>
                   </div>
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       Project Stage
                     </label>
                     <select
                       value={stage}
                       onChange={(e) => setStage(e.target.value as ClientStage)}
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3 text-[14px] outline-none"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3 text-[14px] outline-none"
                     >
                       <option>Booked</option>
                       <option>Shooting</option>
@@ -291,7 +291,7 @@ export default function ClientEditorModal({
                     </select>
                   </div>
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       City / Venue
                     </label>
                     <input
@@ -306,11 +306,11 @@ export default function ClientEditorModal({
                         }
                       }}
                       placeholder="Udaipur Palace"
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14px] outline-none focus:border-[#1b1b1b]"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3.5 text-[14px] outline-none focus:border-[#d4af72]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       Event Date
                     </label>
                     <input
@@ -325,64 +325,64 @@ export default function ClientEditorModal({
                         }
                       }}
                       placeholder="14 Feb 2027"
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14px] outline-none focus:border-[#1b1b1b]"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3.5 text-[14px] outline-none focus:border-[#d4af72]"
                     />
                   </div>
 
                   {/* Payments */}
-                  <div className="sm:col-span-2 grid gap-3 rounded-2xl border border-[#efe2cf] bg-[#fff8f0] p-4 sm:grid-cols-3">
+                  <div className="sm:col-span-2 grid gap-3 rounded-2xl border border-[#d4af72]/30 bg-[#d4af72]/12 p-4 sm:grid-cols-3">
                     <div>
-                      <label className="mb-1 block text-[11.5px] font-semibold text-[#7a5c28]">
+                      <label className="mb-1 block text-[11.5px] font-semibold text-[#edd4a6]">
                         Package Price (₹)
                       </label>
                       <input
                         type="number"
                         value={packageAmount}
                         onChange={(e) => setPackageAmount(e.target.value)}
-                        className="h-10 w-full rounded-lg border border-[#e6d5bc] bg-white px-3 text-[14px] outline-none"
+                        className="h-10 w-full rounded-lg border border-[#d4af72]/30 bg-[#131318] px-3 text-[14px] outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-[11.5px] font-semibold text-[#7a5c28]">
+                      <label className="mb-1 block text-[11.5px] font-semibold text-[#edd4a6]">
                         Paid Amount (₹)
                       </label>
                       <input
                         type="number"
                         value={paidAmount}
                         onChange={(e) => setPaidAmount(e.target.value)}
-                        className="h-10 w-full rounded-lg border border-[#e6d5bc] bg-white px-3 text-[14px] outline-none"
+                        className="h-10 w-full rounded-lg border border-[#d4af72]/30 bg-[#131318] px-3 text-[14px] outline-none"
                       />
                     </div>
                     <div className="flex flex-col justify-center">
-                      <span className="text-[11.5px] font-semibold text-[#7a5c28]">
+                      <span className="text-[11.5px] font-semibold text-[#edd4a6]">
                         Balance Due
                       </span>
-                      <span className="font-serif-display text-[28px] leading-tight text-[#141414]">
+                      <span className="font-serif-display text-[28px] leading-tight text-[#f5f1eb]">
                         {formatINR(balance)}
                       </span>
                     </div>
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       Couple Full-Album PIN
                     </label>
                     <input
                       maxLength={6}
                       value={pin}
                       onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14px] tracking-[0.2em] outline-none"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3.5 text-[14px] tracking-[0.2em] outline-none"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       Private Studio Notes
                     </label>
                     <input
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Special requests, deliverables…"
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14px] outline-none"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3.5 text-[14px] outline-none"
                     />
                   </div>
                 </div>
@@ -392,11 +392,11 @@ export default function ClientEditorModal({
                 <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
                   {/* Live Cover Preview */}
                   <div>
-                    <p className="mb-2 text-[12px] font-semibold text-[#5e5954]">
+                    <p className="mb-2 text-[12px] font-semibold text-[#b8b0a5]">
                       Live Album Cover Preview
                     </p>
                     <div
-                      className={`relative aspect-[16/11] overflow-hidden rounded-[22px] border border-[#e6e1db] bg-[#141414] shadow-lg ${
+                      className={`relative aspect-[16/11] overflow-hidden rounded-[22px] border border-white/[0.12] bg-[#141414] shadow-lg ${
                         coverDesign.theme === 'framed' ? 'p-3 bg-[#f7f2ea]' : ''
                       }`}
                     >
@@ -421,7 +421,7 @@ export default function ClientEditorModal({
                           style={{ fontFamily: `"${coverDesign.font}", Georgia, serif` }}
                           className={`absolute inset-0 flex flex-col justify-center p-6 text-center ${
                             coverDesign.theme === 'minimal'
-                              ? 'justify-end pb-8 text-[#141414]'
+                              ? 'justify-end pb-8 text-[#f5f1eb]'
                               : coverDesign.theme === 'editorial'
                               ? 'items-start justify-end text-left'
                               : 'items-center'
@@ -462,7 +462,7 @@ export default function ClientEditorModal({
                           )}
                         </button>
                       ))}
-                      <label className="inline-flex h-12 cursor-pointer items-center gap-1.5 rounded-xl border border-dashed border-[#cfc7be] bg-[#faf8f6] px-3.5 text-[12px] font-semibold text-[#5e5954] hover:border-[#1b1b1b]">
+                      <label className="inline-flex h-12 cursor-pointer items-center gap-1.5 rounded-xl border border-dashed border-white/20 bg-[#101015] px-3.5 text-[12px] font-semibold text-[#b8b0a5] hover:border-[#1b1b1b]">
                         <Upload className="h-3.5 w-3.5" />
                         Upload cover
                         <input
@@ -478,7 +478,7 @@ export default function ClientEditorModal({
                   {/* Controls */}
                   <div className="space-y-3.5">
                     <div>
-                      <label className="mb-1 block text-[12px] font-semibold text-[#5e5954]">
+                      <label className="mb-1 block text-[12px] font-semibold text-[#b8b0a5]">
                         Cover Layout Theme
                       </label>
                       <div className="grid grid-cols-2 gap-1.5">
@@ -496,8 +496,8 @@ export default function ClientEditorModal({
                             onClick={() => setCoverDesign({ ...coverDesign, theme: id })}
                             className={`rounded-xl border px-3 py-2 text-[12px] font-semibold transition cursor-pointer ${
                               coverDesign.theme === id
-                                ? 'border-[#1b1b1b] bg-[#1b1b1b] text-white'
-                                : 'border-[#e6e1db] bg-[#faf8f6] text-[#5e5954]'
+                                ? 'border-[#1b1b1b] bg-[#d4af72] text-[#0b0b0e]'
+                                : 'border-white/[0.12] bg-[#101015] text-[#b8b0a5]'
                             }`}
                           >
                             {label}
@@ -507,7 +507,7 @@ export default function ClientEditorModal({
                     </div>
 
                     <div>
-                      <label className="mb-1 block text-[12px] font-semibold text-[#5e5954]">
+                      <label className="mb-1 block text-[12px] font-semibold text-[#b8b0a5]">
                         Cover Title
                       </label>
                       <input
@@ -515,11 +515,11 @@ export default function ClientEditorModal({
                         onChange={(e) =>
                           setCoverDesign({ ...coverDesign, title: e.target.value })
                         }
-                        className="h-10 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3 text-[13.5px] outline-none"
+                        className="h-10 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3 text-[13.5px] outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-[12px] font-semibold text-[#5e5954]">
+                      <label className="mb-1 block text-[12px] font-semibold text-[#b8b0a5]">
                         Subtitle / Story Line
                       </label>
                       <input
@@ -527,11 +527,11 @@ export default function ClientEditorModal({
                         onChange={(e) =>
                           setCoverDesign({ ...coverDesign, subtitle: e.target.value })
                         }
-                        className="h-10 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3 text-[13.5px] outline-none"
+                        className="h-10 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3 text-[13.5px] outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-[12px] font-semibold text-[#5e5954]">
+                      <label className="mb-1 block text-[12px] font-semibold text-[#b8b0a5]">
                         Date & Venue Line
                       </label>
                       <input
@@ -539,12 +539,12 @@ export default function ClientEditorModal({
                         onChange={(e) =>
                           setCoverDesign({ ...coverDesign, dateLine: e.target.value })
                         }
-                        className="h-10 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3 text-[13.5px] outline-none"
+                        className="h-10 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3 text-[13.5px] outline-none"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="mb-1 block text-[12px] font-semibold text-[#5e5954]">
+                        <label className="mb-1 block text-[12px] font-semibold text-[#b8b0a5]">
                           Font Style
                         </label>
                         <select
@@ -555,7 +555,7 @@ export default function ClientEditorModal({
                               font: e.target.value as CoverDesign['font'],
                             })
                           }
-                          className="h-10 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-2 text-[12.5px]"
+                          className="h-10 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-2 text-[12.5px]"
                         >
                           <option>Instrument Serif</option>
                           <option>Playfair Display</option>
@@ -563,7 +563,7 @@ export default function ClientEditorModal({
                         </select>
                       </div>
                       <div>
-                        <label className="mb-1 block text-[12px] font-semibold text-[#5e5954]">
+                        <label className="mb-1 block text-[12px] font-semibold text-[#b8b0a5]">
                           Text Color
                         </label>
                         <select
@@ -574,7 +574,7 @@ export default function ClientEditorModal({
                               textColor: e.target.value as CoverDesign['textColor'],
                             })
                           }
-                          className="h-10 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-2 text-[12.5px]"
+                          className="h-10 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-2 text-[12.5px]"
                         >
                           <option value="white">White</option>
                           <option value="gold">Champagne Gold</option>
@@ -583,7 +583,7 @@ export default function ClientEditorModal({
                       </div>
                     </div>
                     <div>
-                      <div className="flex justify-between text-[12px] font-semibold text-[#5e5954]">
+                      <div className="flex justify-between text-[12px] font-semibold text-[#b8b0a5]">
                         <span>Overlay Darkness</span>
                         <span>{Math.round(coverDesign.overlayOpacity * 100)}%</span>
                       </div>
@@ -599,7 +599,7 @@ export default function ClientEditorModal({
                             overlayOpacity: parseFloat(e.target.value),
                           })
                         }
-                        className="mt-2 w-full accent-[#1b1b1b]"
+                        className="mt-2 w-full accent-[#d4af72]"
                       />
                     </div>
                   </div>
@@ -608,14 +608,14 @@ export default function ClientEditorModal({
 
               {tab === 'drive' && (
                 <div className="space-y-4">
-                  <div className="rounded-2xl border border-[#efeae6] bg-[#faf8f6] p-5">
-                    <div className="flex items-center gap-2 text-[#141414]">
-                      <Link2 className="h-4 w-4 text-[#a88248]" />
+                  <div className="rounded-2xl border border-white/[0.09] bg-[#101015] p-5">
+                    <div className="flex items-center gap-2 text-[#f5f1eb]">
+                      <Link2 className="h-4 w-4 text-[#d4af72]" />
                       <h3 className="text-[15px] font-semibold">
                         Client Google Drive Folder Link
                       </h3>
                     </div>
-                    <p className="mt-1 text-[13px] text-[#7a746c]">
+                    <p className="mt-1 text-[13px] text-[#9c958b]">
                       Paste this client’s Google Drive folder link here so they can access & download directly from their album page.
                     </p>
                     <div className="mt-3 flex gap-2">
@@ -624,14 +624,14 @@ export default function ClientEditorModal({
                         value={driveLink}
                         onChange={(e) => setDriveLink(e.target.value)}
                         placeholder="https://drive.google.com/drive/folders/..."
-                        className="h-11 flex-1 rounded-xl border border-[#e6e1db] bg-white px-4 text-[14px] outline-none focus:border-[#1b1b1b]"
+                        className="h-11 flex-1 rounded-xl border border-white/[0.12] bg-[#131318] px-4 text-[14px] outline-none focus:border-[#d4af72]"
                       />
                       {driveLink && (
                         <a
                           href={driveLink}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-[#e6e1db] bg-white px-4 text-[13px] font-semibold text-[#141414] hover:bg-[#f4f0ec]"
+                          className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-white/[0.12] bg-[#131318] px-4 text-[13px] font-semibold text-[#f5f1eb] hover:bg-white/[0.07]"
                         >
                           <ExternalLink className="h-4 w-4" />
                           Open
@@ -642,7 +642,7 @@ export default function ClientEditorModal({
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                      <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                         RAW Photos Drive Link (Optional)
                       </label>
                       <input
@@ -650,11 +650,11 @@ export default function ClientEditorModal({
                         value={rawDriveLink}
                         onChange={(e) => setRawDriveLink(e.target.value)}
                         placeholder="https://drive.google.com/..."
-                        className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14px] outline-none focus:border-[#1b1b1b]"
+                        className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3.5 text-[14px] outline-none focus:border-[#d4af72]"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                      <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                         Highlight Film / YouTube Link (Optional)
                       </label>
                       <input
@@ -662,17 +662,17 @@ export default function ClientEditorModal({
                         value={videoLink}
                         onChange={(e) => setVideoLink(e.target.value)}
                         placeholder="https://youtu.be/..."
-                        className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14px] outline-none focus:border-[#1b1b1b]"
+                        className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3.5 text-[14px] outline-none focus:border-[#d4af72]"
                       />
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#efe2cf] bg-[#fff8f0] p-4">
+                  <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#d4af72]/30 bg-[#d4af72]/12 p-4">
                     <div>
-                      <h4 className="text-[14px] font-semibold text-[#141414]">
+                      <h4 className="text-[14px] font-semibold text-[#f5f1eb]">
                         Allow Client to Download Photos
                       </h4>
-                      <p className="mt-0.5 text-[12.5px] text-[#6f6a64]">
+                      <p className="mt-0.5 text-[12.5px] text-[#a59e94]">
                         Turn OFF for View Only mode — client can see & heart photos but cannot download files or open Drive links.
                       </p>
                     </div>
@@ -682,15 +682,15 @@ export default function ClientEditorModal({
                       className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-[12.5px] font-semibold transition cursor-pointer ${
                         allowDownload
                           ? 'bg-emerald-600 text-white'
-                          : 'bg-[#141414] text-white'
+                          : 'bg-[#d4af72] text-[#0b0b0e]'
                       }`}
                     >
                       {allowDownload ? 'Download ON' : 'View Only'}
                     </button>
                   </div>
 
-                  <div className="flex items-center gap-3 rounded-2xl border border-dashed border-[#cfc7be] bg-[#fff8f0]/60 p-5 text-[13px] text-[#6f6a64]">
-                    <ImageIcon className="h-5 w-5 shrink-0 text-[#a88248]" />
+                  <div className="flex items-center gap-3 rounded-2xl border border-dashed border-white/20 bg-[#d4af72]/10 p-5 text-[13px] text-[#a59e94]">
+                    <ImageIcon className="h-5 w-5 shrink-0 text-[#d4af72]" />
                     <span>
                       After saving, you can also upload watermarked photos straight from this client’s card on the Dashboard.
                     </span>
@@ -700,17 +700,17 @@ export default function ClientEditorModal({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between border-t border-[#f0ebe6] bg-[#faf8f6] px-6 py-4">
+            <div className="flex items-center justify-between border-t border-white/[0.08] bg-[#101015] px-6 py-4">
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-full border border-[#e6e1db] bg-white px-5 py-2.5 text-[13.5px] font-semibold text-[#5e5954] cursor-pointer"
+                className="rounded-full border border-white/[0.12] bg-[#131318] px-5 py-2.5 text-[13.5px] font-semibold text-[#b8b0a5] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-full bg-[#1b1b1b] px-7 py-2.5 text-[14px] font-semibold text-white transition hover:bg-[#2f2f2f] cursor-pointer"
+                className="rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-7 py-2.5 text-[14px] font-semibold text-white transition hover:brightness-110 cursor-pointer"
               >
                 {isNew ? 'Create Client & Save Album' : 'Save Changes'}
               </button>

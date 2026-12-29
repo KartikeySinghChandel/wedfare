@@ -92,7 +92,7 @@ export default function GuestAlbumPage({
 
   const coverTextClass =
     cover?.theme === 'minimal'
-      ? 'text-[#141414]'
+      ? 'text-[#f5f1eb]'
       : cover?.textColor === 'gold'
       ? 'text-[#f0cf99]'
       : cover?.textColor === 'ivory'
@@ -100,26 +100,26 @@ export default function GuestAlbumPage({
       : 'text-white';
 
   return (
-    <div className="min-h-screen bg-[#fbfaf8] text-[#1a1a1a]">
-      <header className="sticky top-0 z-30 border-b border-[#efeae6] bg-[#fbfaf8]/85 backdrop-blur-md">
+    <div className="min-h-screen bg-[#0b0b0e] text-[#f5f1eb]">
+      <header className="sticky top-0 z-30 border-b border-white/[0.09] bg-[#0b0b0e]/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1160px] items-center justify-between px-6 py-4">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-[14px] font-medium text-[#5e5954] hover:text-[#141414]"
+            className="inline-flex items-center gap-2 text-[14px] font-medium text-[#b8b0a5] hover:text-[#f5f1eb]"
           >
             <ArrowLeft className="h-4 w-4" />
-            WedFace
+            Aurelia
           </Link>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setQrOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#e3d2b9] bg-[#fff8f0] px-3 py-1 text-[12px] font-semibold text-[#7a5c28] hover:bg-[#f7ead6] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#d4af72]/35 bg-[#d4af72]/12 px-3 py-1 text-[12px] font-semibold text-[#edd4a6] hover:bg-[#d4af72]/20 cursor-pointer"
             >
               <QrCode className="h-3.5 w-3.5" />
               QR Card
             </button>
-            <span className="rounded-full border border-[#e6e1db] bg-white px-3.5 py-1 text-[12px] font-semibold tracking-[0.08em] text-[#1b1b1b]">
+            <span className="rounded-full border border-white/[0.12] bg-[#131318] px-3.5 py-1 text-[12px] font-semibold tracking-[0.08em] text-[#edd4a6]">
               {wedding.code}
             </span>
           </div>
@@ -129,7 +129,7 @@ export default function GuestAlbumPage({
       <main className="mx-auto max-w-[1160px] px-6 pb-20 pt-8">
         {/* Custom Designed Album Cover Page */}
         <div
-          className={`relative overflow-hidden rounded-[26px] border border-[#efeae6] shadow-[0_28px_70px_rgba(32,18,10,0.12)] ${
+          className={`relative overflow-hidden rounded-[26px] border border-white/[0.09] shadow-[0_28px_70px_rgba(32,18,10,0.12)] ${
             cover?.theme === 'framed' ? 'bg-[#f6f0e6] p-3.5' : 'bg-[#141414]'
           }`}
         >
@@ -169,8 +169,8 @@ export default function GuestAlbumPage({
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2.5 font-sans">
-                <label className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-white px-5 text-[14px] font-semibold text-[#141414] shadow-sm transition hover:bg-[#f4f0ec]">
-                  <ScanFace className="h-4 w-4 text-[#a88248]" />
+                <label className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-[#131318] px-5 text-[14px] font-semibold text-[#f5f1eb] shadow-sm transition hover:bg-white/[0.07]">
+                  <ScanFace className="h-4 w-4 text-[#d4af72]" />
                   Find with selfie
                   <input
                     type="file"
@@ -247,15 +247,15 @@ export default function GuestAlbumPage({
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
-                  className="mt-6 flex items-center justify-center gap-4 rounded-2xl border border-[#e7d6ba] bg-[#fffaf2] p-5 text-[#6b4f21]"
+                  className="mt-6 flex items-center justify-center gap-4 rounded-2xl border border-[#d4af72]/35 bg-[#1a1712] p-5 text-[#edd4a6]"
                 >
                   <div className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-2 border-[#a88248]">
-                    <ScanFace className="h-6 w-6 text-[#a88248]" />
+                    <ScanFace className="h-6 w-6 text-[#d4af72]" />
                     <span className="animate-scanline absolute left-0 right-0 h-[2px] bg-[#a88248]" />
                   </div>
                   <div>
                     <p className="font-semibold">Scanning {wedding.photoCount} wedding photos…</p>
-                    <p className="text-[13px] opacity-80">Matching facial landmarks with unlimited WedFace AI.</p>
+                    <p className="text-[13px] opacity-80">Matching facial landmarks with unlimited Aurelia AI.</p>
                   </div>
                 </motion.div>
               )}
@@ -289,16 +289,16 @@ export default function GuestAlbumPage({
                     onClick={() => setMode(t.id)}
                     className={`rounded-full px-4 py-2 text-[13px] font-semibold transition cursor-pointer ${
                       mode === t.id
-                        ? 'bg-[#1b1b1b] text-white'
-                        : 'border border-[#e6e1db] bg-white text-[#5e5954] hover:bg-[#f6f3ef]'
+                        ? 'bg-[#d4af72] text-[#0b0b0e]'
+                        : 'border border-white/[0.12] bg-[#131318] text-[#b8b0a5] hover:bg-white/[0.06]'
                     }`}
                   >
                     {t.label}
                   </button>
                 ))}
               </div>
-              <span className="inline-flex items-center gap-1.5 text-[12.5px] text-[#7a746c]">
-                <Sparkles className="h-3.5 w-3.5 text-[#a88248]" />
+              <span className="inline-flex items-center gap-1.5 text-[12.5px] text-[#9c958b]">
+                <Sparkles className="h-3.5 w-3.5 text-[#d4af72]" />
                 No account needed · Tap heart to select photos
               </span>
             </div>
@@ -310,7 +310,7 @@ export default function GuestAlbumPage({
                   layout
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="group relative overflow-hidden rounded-2xl border border-[#efeae6] bg-white shadow-[0_14px_34px_rgba(40,24,16,0.05)]"
+                  className="group relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#131318] shadow-[0_14px_34px_rgba(40,24,16,0.05)]"
                 >
                   <div
                     onContextMenu={(e) => {
@@ -362,10 +362,10 @@ export default function GuestAlbumPage({
                   </div>
                   <div className="flex items-center justify-between px-4 py-3">
                     <div>
-                      <h3 className="text-[14px] font-semibold text-[#1a1a1a]">{photo.title}</h3>
-                      <p className="text-[12px] text-[#8a847c]">{photo.eventTag}</p>
+                      <h3 className="text-[14px] font-semibold text-[#f5f1eb]">{photo.title}</h3>
+                      <p className="text-[12px] text-[#8d867b]">{photo.eventTag}</p>
                     </div>
-                    <span className="rounded-full bg-[#faf8f6] px-2.5 py-1 text-[11px] font-medium text-[#6f6a64]">
+                    <span className="rounded-full bg-[#101015] px-2.5 py-1 text-[11px] font-medium text-[#a59e94]">
                       {photo.timestamp}
                     </span>
                   </div>
@@ -390,15 +390,15 @@ export default function GuestAlbumPage({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
               onSubmit={handlePinUnlock}
-              className="w-full max-w-[380px] rounded-[24px] border border-[#efeae6] bg-white p-6 text-center shadow-2xl"
+              className="w-full max-w-[380px] rounded-[24px] border border-white/[0.09] bg-[#131318] p-6 text-center shadow-2xl"
             >
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#fff8f0] text-[#9f7942]">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#d4af72]/12 text-[#d4af72]">
                 <Lock className="h-5 w-5" />
               </div>
-              <h2 className="font-serif-display mt-3 text-[32px] leading-none text-[#141414]">
+              <h2 className="font-serif-display mt-3 text-[32px] leading-none text-[#f5f1eb]">
                 Enter Couple PIN
               </h2>
-              <p className="mt-2 text-[13.5px] text-[#7a746c]">
+              <p className="mt-2 text-[13.5px] text-[#9c958b]">
                 Unlock the complete high-resolution wedding album.
               </p>
               <input
@@ -411,21 +411,21 @@ export default function GuestAlbumPage({
                   setPinError('');
                 }}
                 placeholder="••••"
-                className="mt-4 h-12 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] text-center text-xl font-semibold tracking-[0.35em] outline-none focus:border-[#1b1b1b]"
+                className="mt-4 h-12 w-full rounded-xl border border-white/[0.12] bg-[#101015] text-center text-xl font-semibold tracking-[0.35em] outline-none focus:border-[#d4af72]"
               />
               {pinError && <p className="mt-2 text-[12.5px] font-medium text-[#b4392e]">{pinError}</p>}
-              <p className="mt-2 text-[11.5px] text-[#8a847c]">Demo PIN: {wedding.pin}</p>
+              <p className="mt-2 text-[11.5px] text-[#8d867b]">Demo PIN: {wedding.pin}</p>
               <div className="mt-5 flex gap-2">
                 <button
                   type="button"
                   onClick={() => setPinOpen(false)}
-                  className="h-11 flex-1 rounded-full border border-[#e6e1db] text-[14px] font-semibold text-[#5e5954] cursor-pointer"
+                  className="h-11 flex-1 rounded-full border border-white/[0.12] text-[14px] font-semibold text-[#b8b0a5] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="h-11 flex-1 rounded-full bg-[#1b1b1b] text-[14px] font-semibold text-white cursor-pointer"
+                  className="h-11 flex-1 rounded-full bg-[#d4af72] text-[#0b0b0e] text-[14px] font-semibold text-white cursor-pointer"
                 >
                   Unlock
                 </button>

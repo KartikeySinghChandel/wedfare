@@ -141,7 +141,7 @@ export default function ClientQrModal({
 
     ctx.fillStyle = '#a39d96';
     ctx.font = 'italic 26px "Instrument Serif", Georgia, serif';
-    ctx.fillText('Powered by WedFace', W / 2, 1340);
+    ctx.fillText('Powered by Aurelia', W / 2, 1340);
 
     const link = document.createElement('a');
     link.download = `${wedding.code}-QR-Card.png`;
@@ -168,20 +168,20 @@ export default function ClientQrModal({
             initial={{ opacity: 0, scale: 0.94, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 12 }}
-            className="w-full max-w-[460px] overflow-hidden rounded-[26px] border border-[#efeae6] bg-white shadow-2xl print:max-w-none print:rounded-none print:border-0 print:shadow-none"
+            className="w-full max-w-[460px] overflow-hidden rounded-[26px] border border-[#d4af72]/30 bg-[#131318] shadow-2xl print:max-w-none print:rounded-none print:border-0 print:shadow-none"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#f0ebe6] px-6 py-4 print:hidden">
+            <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-4 print:hidden">
               <div className="flex items-center gap-2">
-                <QrCode className="h-4 w-4 text-[#a88248]" />
-                <h2 className="text-[16px] font-semibold text-[#141414]">
+                <QrCode className="h-4 w-4 text-[#d4af72]" />
+                <h2 className="text-[16px] font-semibold text-[#f5f1eb]">
                   Client QR Card
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-[#f4f0ec] cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/[0.07] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -189,21 +189,21 @@ export default function ClientQrModal({
 
             {/* Printable Luxury Card */}
             <div className="p-6">
-              <div className="rounded-[22px] border-2 border-[#e3d2b9] bg-[#fbfaf8] p-6 text-center shadow-inner">
-                <p className="text-[10.5px] font-semibold uppercase tracking-[0.26em] text-[#9f7942]">
+              <div className="rounded-[22px] border-2 border-[#d4af72]/35 bg-[#0b0b0e] p-6 text-center shadow-inner">
+                <p className="text-[10.5px] font-semibold uppercase tracking-[0.26em] text-[#d4af72]">
                   {studioName}
                 </p>
-                <h3 className="font-serif-display mt-2 text-[36px] italic leading-none text-[#141414]">
+                <h3 className="font-serif-display mt-2 text-[36px] italic leading-none text-[#f5f1eb]">
                   {wedding.couple}
                 </h3>
-                <p className="mt-1 text-[12.5px] text-[#6f6a64]">
+                <p className="mt-1 text-[12.5px] text-[#a59e94]">
                   {wedding.city} · {wedding.date}
                 </p>
-                <p className="mt-3 text-[12px] text-[#5e5954]">
+                <p className="mt-3 text-[12px] text-[#b8b0a5]">
                   Scan to view & download all your photos
                 </p>
 
-                <div className="mx-auto mt-4 flex h-[220px] w-[220px] items-center justify-center rounded-2xl border border-[#e6e1db] bg-white p-3 shadow-sm">
+                <div className="mx-auto mt-4 flex h-[220px] w-[220px] items-center justify-center rounded-2xl border border-white/[0.12] bg-white p-3 shadow-sm">
                   {qrDataUrl ? (
                     <img
                       src={qrDataUrl}
@@ -211,15 +211,15 @@ export default function ClientQrModal({
                       className="h-full w-full object-contain"
                     />
                   ) : (
-                    <span className="text-xs text-[#8a847c]">Generating QR…</span>
+                    <span className="text-xs text-[#8d867b]">Generating QR…</span>
                   )}
                 </div>
 
-                <p className="mt-4 text-[14px] font-bold tracking-[0.12em] text-[#141414]">
+                <p className="mt-4 text-[14px] font-bold tracking-[0.12em] text-[#f5f1eb]">
                   CODE: {wedding.code}
                 </p>
                 {includePin && (
-                  <p className="mt-0.5 text-[12.5px] font-semibold text-[#9f7942]">
+                  <p className="mt-0.5 text-[12.5px] font-semibold text-[#d4af72]">
                     Full Album PIN: {wedding.pin}
                   </p>
                 )}
@@ -227,13 +227,13 @@ export default function ClientQrModal({
 
               {/* Options & Actions */}
               <div className="mt-4 space-y-3 print:hidden">
-                <label className="flex cursor-pointer items-center justify-between rounded-xl border border-[#efeae6] bg-[#faf8f6] px-4 py-2.5 text-[13px] font-medium text-[#3a3a3a]">
+                <label className="flex cursor-pointer items-center justify-between rounded-xl border border-white/[0.09] bg-[#101015] px-4 py-2.5 text-[13px] font-medium text-[#d4cdc3]">
                   <span>Show Couple Full-Album PIN on card</span>
                   <input
                     type="checkbox"
                     checked={includePin}
                     onChange={(e) => setIncludePin(e.target.checked)}
-                    className="h-4 w-4 accent-[#141414]"
+                    className="h-4 w-4 accent-[#d4af72]"
                   />
                 </label>
 
@@ -241,7 +241,7 @@ export default function ClientQrModal({
                   <button
                     type="button"
                     onClick={handleDownloadCard}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#141414] px-4 text-[13px] font-semibold text-white hover:bg-[#2c2c2c] cursor-pointer"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-4 text-[13px] font-semibold text-white hover:brightness-110 cursor-pointer"
                   >
                     <Download className="h-4 w-4" />
                     Download PNG
@@ -249,7 +249,7 @@ export default function ClientQrModal({
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#e6e1db] bg-white px-4 text-[13px] font-semibold text-[#141414] hover:bg-[#f6f3ef] cursor-pointer"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white px-4 text-[13px] font-semibold text-[#f5f1eb] hover:bg-white/[0.06] cursor-pointer"
                   >
                     <Printer className="h-4 w-4" />
                     Print Card
@@ -260,7 +260,7 @@ export default function ClientQrModal({
                   <button
                     type="button"
                     onClick={handleCopyLink}
-                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[#e6e1db] bg-white px-3 text-[12.5px] font-semibold text-[#1b1b1b] cursor-pointer"
+                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-white/[0.12] bg-white px-3 text-[12.5px] font-semibold text-[#edd4a6] cursor-pointer"
                   >
                     {copied ? (
                       <>
@@ -289,7 +289,7 @@ export default function ClientQrModal({
                   href={shareUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-center gap-1 text-[12px] text-[#7a746c] hover:text-[#141414]"
+                  className="flex items-center justify-center gap-1 text-[12px] text-[#9c958b] hover:text-[#f5f1eb]"
                 >
                   Open guest album preview <ExternalLink className="h-3 w-3" />
                 </a>

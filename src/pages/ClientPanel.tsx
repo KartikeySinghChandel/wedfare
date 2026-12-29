@@ -124,7 +124,7 @@ export default function ClientPanel({
   const cover = wedding.coverDesign;
   const coverTextClass =
     cover?.theme === 'minimal'
-      ? 'text-[#141414]'
+      ? 'text-[#f5f1eb]'
       : cover?.textColor === 'gold'
       ? 'text-[#f0cf99]'
       : cover?.textColor === 'ivory'
@@ -141,7 +141,7 @@ export default function ClientPanel({
   ];
 
   return (
-    <div className="min-h-screen bg-[#fbfaf8] text-[#1a1a1a]">
+    <div className="min-h-screen bg-[#0b0b0e] text-[#f5f1eb]">
       {/* Toast */}
       <AnimatePresence>
         {toast && (
@@ -149,7 +149,7 @@ export default function ClientPanel({
             initial={{ opacity: 0, y: -18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -18 }}
-            className="fixed right-5 top-5 z-50 flex items-center gap-2 rounded-full bg-[#141414] px-5 py-3 text-[13px] font-medium text-white shadow-xl"
+            className="fixed right-5 top-5 z-50 flex items-center gap-2 rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-5 py-3 text-[13px] font-medium text-white shadow-xl"
           >
             <CheckCircle2 className="h-4 w-4 text-[#e8c896]" />
             <span>{toast}</span>
@@ -159,15 +159,15 @@ export default function ClientPanel({
 
       <div className="mx-auto grid min-h-screen max-w-[1440px] lg:grid-cols-[248px_1fr]">
         {/* Client Sidebar */}
-        <aside className="flex flex-col justify-between border-b border-[#efeae6] bg-white px-4 py-5 lg:border-b-0 lg:border-r lg:py-7">
+        <aside className="flex flex-col justify-between border-b border-white/[0.09] bg-[#131318] px-4 py-5 lg:border-b-0 lg:border-r lg:py-7">
           <div>
             <Link
               to="/"
-              className="font-serif-display block px-2 text-[34px] italic leading-none tracking-[-0.03em] text-[#141414]"
+              className="font-serif-display block px-2 text-[34px] italic leading-none tracking-[-0.03em] text-[#f5f1eb]"
             >
-              WedFace
+              Aurelia
             </Link>
-            <span className="mt-1 inline-flex items-center gap-1 px-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9f7942]">
+            <span className="mt-1 inline-flex items-center gap-1 px-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#d4af72]">
               <Sparkles className="h-3 w-3" /> Client Portal
             </span>
 
@@ -182,8 +182,8 @@ export default function ClientPanel({
                     onClick={() => setTab(item.id)}
                     className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-[14px] font-semibold transition cursor-pointer ${
                       active
-                        ? 'bg-[#141414] text-white shadow-sm'
-                        : 'text-[#3a3a3a] hover:bg-[#f6f3ef]'
+                        ? 'bg-[#d4af72] text-[#0b0b0e] shadow-sm'
+                        : 'text-[#d4cdc3] hover:bg-white/[0.06]'
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -194,8 +194,8 @@ export default function ClientPanel({
             </nav>
           </div>
 
-          <div className="mt-6 hidden border-t border-[#f0ebe6] pt-4 lg:block space-y-2">
-            <label className="block px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a847c]">
+          <div className="mt-6 hidden border-t border-white/[0.08] pt-4 lg:block space-y-2">
+            <label className="block px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8d867b]">
               Preview Client
             </label>
             <select
@@ -205,7 +205,7 @@ export default function ClientPanel({
                 setScanDone(false);
                 setPhotoFilter('all');
               }}
-              className="h-10 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3 text-[13px] font-medium outline-none"
+              className="h-10 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-3 text-[13px] font-medium outline-none"
             >
               {weddings.map((w) => (
                 <option key={w.id} value={w.id}>
@@ -216,7 +216,7 @@ export default function ClientPanel({
             <button
               type="button"
               onClick={() => setQrOpen(true)}
-              className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-[#e3d2b9] bg-[#fff8f0] text-[13px] font-semibold text-[#7a5c28] hover:bg-[#f7ead6] cursor-pointer"
+              className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-[#d4af72]/35 bg-[#d4af72]/12 text-[13px] font-semibold text-[#edd4a6] hover:bg-[#d4af72]/20 cursor-pointer"
             >
               <QrCode className="h-4 w-4" />
               Share Guest QR Card
@@ -229,10 +229,10 @@ export default function ClientPanel({
           {/* Header Bar */}
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a847c]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8d867b]">
                 {watermark.studioName} · {wedding.code}
               </p>
-              <h1 className="font-serif-display mt-1 text-[42px] font-normal leading-none text-[#141414]">
+              <h1 className="font-serif-display mt-1 text-[42px] font-normal leading-none text-[#f5f1eb]">
                 {wedding.couple}
               </h1>
             </div>
@@ -240,14 +240,14 @@ export default function ClientPanel({
               <button
                 type="button"
                 onClick={() => setQrOpen(true)}
-                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#e3d2b9] bg-[#fff8f0] px-4 text-[13px] font-semibold text-[#7a5c28] cursor-pointer"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#d4af72]/35 bg-[#d4af72]/12 px-4 text-[13px] font-semibold text-[#edd4a6] cursor-pointer"
               >
                 <QrCode className="h-4 w-4" />
                 QR Card
               </button>
               <Link
                 to={`/w/${wedding.code}`}
-                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#141414] px-4 text-[13px] font-semibold text-white"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-4 text-[13px] font-semibold text-white"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 Guest View
@@ -267,7 +267,7 @@ export default function ClientPanel({
               >
                 {/* Designed Cover Card */}
                 <div
-                  className={`relative overflow-hidden rounded-[26px] border border-[#efeae6] shadow-[0_24px_60px_rgba(32,18,10,0.1)] ${
+                  className={`relative overflow-hidden rounded-[26px] border border-white/[0.09] shadow-[0_24px_60px_rgba(32,18,10,0.1)] ${
                     cover?.theme === 'framed' ? 'bg-[#f6f0e6] p-3.5' : 'bg-[#141414]'
                   }`}
                 >
@@ -314,13 +314,13 @@ export default function ClientPanel({
                   <button
                     type="button"
                     onClick={() => setTab('photos')}
-                    className="rounded-2xl border border-[#efeae6] bg-white p-4 text-left transition hover:border-[#d5ccc2] cursor-pointer"
+                    className="rounded-2xl border border-white/[0.09] bg-[#131318] p-4 text-left transition hover:border-[#d5ccc2] cursor-pointer"
                   >
-                    <p className="text-[12px] text-[#8a847c]">Total Photos</p>
+                    <p className="text-[12px] text-[#8d867b]">Total Photos</p>
                     <p className="font-serif-display mt-1 text-[34px] leading-none">
                       {wedding.photoCount}
                     </p>
-                    <p className="mt-1 text-[11.5px] text-[#6f6a64]">Tap to browse gallery</p>
+                    <p className="mt-1 text-[11.5px] text-[#a59e94]">Tap to browse gallery</p>
                   </button>
                   <button
                     type="button"
@@ -328,43 +328,43 @@ export default function ClientPanel({
                       setPhotoFilter('liked');
                       setTab('photos');
                     }}
-                    className="rounded-2xl border border-[#efeae6] bg-white p-4 text-left transition hover:border-[#d5ccc2] cursor-pointer"
+                    className="rounded-2xl border border-white/[0.09] bg-[#131318] p-4 text-left transition hover:border-[#d5ccc2] cursor-pointer"
                   >
-                    <p className="text-[12px] text-[#8a847c]">Selected for Album</p>
+                    <p className="text-[12px] text-[#8d867b]">Selected for Album</p>
                     <p className="font-serif-display mt-1 text-[34px] leading-none">{likedCount}</p>
                     <p className="mt-1 text-[11.5px] text-rose-600">Hearted favourites</p>
                   </button>
                   <button
                     type="button"
                     onClick={() => setTab('drive')}
-                    className="rounded-2xl border border-[#efeae6] bg-white p-4 text-left transition hover:border-[#d5ccc2] cursor-pointer"
+                    className="rounded-2xl border border-white/[0.09] bg-[#131318] p-4 text-left transition hover:border-[#d5ccc2] cursor-pointer"
                   >
-                    <p className="text-[12px] text-[#8a847c]">Google Drive</p>
+                    <p className="text-[12px] text-[#8d867b]">Google Drive</p>
                     <p className="font-serif-display mt-1 text-[34px] leading-none">
                       {!wedding.allowDownload ? 'Locked' : wedding.driveLink ? 'Ready' : 'Soon'}
                     </p>
-                    <p className="mt-1 text-[11.5px] text-[#6f6a64]">
+                    <p className="mt-1 text-[11.5px] text-[#a59e94]">
                       {wedding.allowDownload ? 'High-res download' : 'View only mode'}
                     </p>
                   </button>
                   <button
                     type="button"
                     onClick={() => setTab('payments')}
-                    className="rounded-2xl border border-[#efeae6] bg-white p-4 text-left transition hover:border-[#d5ccc2] cursor-pointer"
+                    className="rounded-2xl border border-white/[0.09] bg-[#131318] p-4 text-left transition hover:border-[#d5ccc2] cursor-pointer"
                   >
-                    <p className="text-[12px] text-[#8a847c]">Project Status</p>
+                    <p className="text-[12px] text-[#8d867b]">Project Status</p>
                     <p className="font-serif-display mt-1 text-[34px] leading-none">
                       {wedding.stage}
                     </p>
-                    <p className="mt-1 text-[11.5px] text-[#6f6a64]">
+                    <p className="mt-1 text-[11.5px] text-[#a59e94]">
                       {dueAmount > 0 ? `Due ${formatINR(dueAmount)}` : 'Fully paid'}
                     </p>
                   </button>
                 </div>
 
                 {/* Progress Timeline */}
-                <div className="rounded-[22px] border border-[#efeae6] bg-white p-6">
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#8a847c]">
+                <div className="rounded-[22px] border border-white/[0.09] bg-[#131318] p-6">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#8d867b]">
                     Delivery Progress
                   </p>
                   <div className="mt-4 grid grid-cols-4 gap-2">
@@ -374,12 +374,12 @@ export default function ClientPanel({
                         <div key={st} className="text-center">
                           <div
                             className={`h-2 rounded-full ${
-                              done ? 'bg-[#141414]' : 'bg-[#ebe6e0]'
+                              done ? 'bg-[#141414]' : 'bg-white/[0.08]'
                             }`}
                           />
                           <p
                             className={`mt-2 text-[12px] font-semibold ${
-                              done ? 'text-[#141414]' : 'text-[#a39d96]'
+                              done ? 'text-[#f5f1eb]' : 'text-[#a39d96]'
                             }`}
                           >
                             {st}
@@ -414,8 +414,8 @@ export default function ClientPanel({
                         onClick={() => setPhotoFilter(f.id)}
                         className={`rounded-full px-4 py-2 text-[13px] font-semibold cursor-pointer ${
                           photoFilter === f.id
-                            ? 'bg-[#141414] text-white'
-                            : 'border border-[#e6e1db] bg-white text-[#5e5954]'
+                            ? 'bg-[#d4af72] text-[#0b0b0e]'
+                            : 'border border-white/[0.12] bg-[#131318] text-[#b8b0a5]'
                         }`}
                       >
                         {f.label}
@@ -428,7 +428,7 @@ export default function ClientPanel({
                       View Only · Downloads locked by studio
                     </span>
                   ) : (
-                    <p className="text-[12.5px] text-[#7a746c]">
+                    <p className="text-[12.5px] text-[#9c958b]">
                       Tap the heart on photos you want in your final printed album.
                     </p>
                   )}
@@ -438,7 +438,7 @@ export default function ClientPanel({
                   {visiblePhotos.map((p) => (
                     <article
                       key={p.id}
-                      className="overflow-hidden rounded-2xl border border-[#efeae6] bg-white shadow-[0_12px_30px_rgba(40,24,16,0.04)]"
+                      className="overflow-hidden rounded-2xl border border-white/[0.09] bg-[#131318] shadow-[0_12px_30px_rgba(40,24,16,0.04)]"
                     >
                       <div
                         onContextMenu={(e) => {
@@ -478,14 +478,14 @@ export default function ClientPanel({
                       </div>
                       <div className="flex items-center justify-between px-4 py-3">
                         <div>
-                          <h3 className="text-[14px] font-semibold text-[#141414]">{p.title}</h3>
-                          <p className="text-[12px] text-[#8a847c]">{p.eventTag}</p>
+                          <h3 className="text-[14px] font-semibold text-[#f5f1eb]">{p.title}</h3>
+                          <p className="text-[12px] text-[#8d867b]">{p.eventTag}</p>
                         </div>
                         {wedding.allowDownload ? (
                           <a
                             href={p.src}
                             download={`${p.title}.png`}
-                            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e6e1db] text-[#5e5954] hover:bg-[#f4f0ec]"
+                            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.12] text-[#b8b0a5] hover:bg-white/[0.07]"
                             title="Download photo"
                           >
                             <Download className="h-3.5 w-3.5" />
@@ -513,20 +513,20 @@ export default function ClientPanel({
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="mx-auto max-w-xl rounded-[24px] border border-[#efeae6] bg-white p-8 text-center shadow-[0_18px_46px_rgba(40,24,16,0.05)]"
+                className="mx-auto max-w-xl rounded-[24px] border border-white/[0.09] bg-[#131318] p-8 text-center shadow-[0_18px_46px_rgba(40,24,16,0.05)]"
               >
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#fff8f0] text-[#9f7942] border border-[#efe2cf]">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#d4af72]/12 text-[#d4af72] border border-[#d4af72]/30">
                   <ScanFace className="h-8 w-8" />
                 </div>
-                <h2 className="font-serif-display mt-4 text-[38px] leading-none text-[#141414]">
+                <h2 className="font-serif-display mt-4 text-[38px] leading-none text-[#f5f1eb]">
                   Find your photos with one selfie
                 </h2>
-                <p className="mt-2 text-[14.5px] text-[#6f6a64]">
+                <p className="mt-2 text-[14.5px] text-[#a59e94]">
                   Upload a selfie and we’ll instantly gather every photo featuring you from all {wedding.photoCount} wedding photos.
                 </p>
 
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  <label className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[#141414] px-6 text-[14px] font-semibold text-white hover:bg-[#2c2c2c]">
+                  <label className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-6 text-[14px] font-semibold text-white hover:brightness-110">
                     <Camera className="h-4 w-4" />
                     Take / Upload Selfie
                     <input
@@ -540,15 +540,15 @@ export default function ClientPanel({
                   <button
                     type="button"
                     onClick={runSelfieScan}
-                    className="inline-flex h-12 items-center gap-2 rounded-full border border-[#e6e1db] bg-white px-5 text-[14px] font-semibold text-[#141414] cursor-pointer"
+                    className="inline-flex h-12 items-center gap-2 rounded-full border border-white/[0.12] bg-[#131318] px-5 text-[14px] font-semibold text-[#f5f1eb] cursor-pointer"
                   >
-                    <Sparkles className="h-4 w-4 text-[#a88248]" />
+                    <Sparkles className="h-4 w-4 text-[#d4af72]" />
                     Run Demo Scan
                   </button>
                 </div>
 
                 {scanning && (
-                  <p className="mt-5 text-[13.5px] font-medium text-[#9f7942]">
+                  <p className="mt-5 text-[13.5px] font-medium text-[#d4af72]">
                     Scanning facial matches across {wedding.photoCount} photos…
                   </p>
                 )}
@@ -576,12 +576,12 @@ export default function ClientPanel({
                 exit={{ opacity: 0, y: -10 }}
                 className="grid gap-4 md:grid-cols-2"
               >
-                <div className="rounded-[22px] border border-[#efeae6] bg-white p-6">
-                  <HardDrive className="h-6 w-6 text-[#9f7942]" />
-                  <h3 className="mt-3 text-[18px] font-semibold text-[#141414]">
+                <div className="rounded-[22px] border border-white/[0.09] bg-[#131318] p-6">
+                  <HardDrive className="h-6 w-6 text-[#d4af72]" />
+                  <h3 className="mt-3 text-[18px] font-semibold text-[#f5f1eb]">
                     Edited Photos (Google Drive)
                   </h3>
-                  <p className="mt-1 text-[13.5px] text-[#7a746c]">
+                  <p className="mt-1 text-[13.5px] text-[#9c958b]">
                     All high-resolution edited photos delivered by {watermark.studioName}.
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">
@@ -596,7 +596,7 @@ export default function ClientPanel({
                           href={wedding.driveLink}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#141414] px-5 text-[13px] font-semibold text-white"
+                          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-5 text-[13px] font-semibold text-white"
                         >
                           Open Drive <ExternalLink className="h-3.5 w-3.5" />
                         </a>
@@ -606,25 +606,25 @@ export default function ClientPanel({
                             navigator.clipboard?.writeText(wedding.driveLink).catch(() => {});
                             showToast('Drive link copied!');
                           }}
-                          className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#e6e1db] px-4 text-[13px] font-semibold cursor-pointer"
+                          className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/[0.12] px-4 text-[13px] font-semibold cursor-pointer"
                         >
                           <Copy className="h-3.5 w-3.5" /> Copy
                         </button>
                       </>
                     ) : (
-                      <span className="rounded-full bg-[#faf8f6] px-4 py-2 text-[13px] text-[#8a847c]">
+                      <span className="rounded-full bg-[#101015] px-4 py-2 text-[13px] text-[#8d867b]">
                         Your studio hasn’t attached the Drive link yet.
                       </span>
                     )}
                   </div>
                 </div>
 
-                <div className="rounded-[22px] border border-[#efeae6] bg-white p-6">
-                  <Film className="h-6 w-6 text-[#9f7942]" />
-                  <h3 className="mt-3 text-[18px] font-semibold text-[#141414]">
+                <div className="rounded-[22px] border border-white/[0.09] bg-[#131318] p-6">
+                  <Film className="h-6 w-6 text-[#d4af72]" />
+                  <h3 className="mt-3 text-[18px] font-semibold text-[#f5f1eb]">
                     RAW Archive & Highlight Film
                   </h3>
-                  <p className="mt-1 text-[13.5px] text-[#7a746c]">
+                  <p className="mt-1 text-[13.5px] text-[#9c958b]">
                     Optional RAW folder and cinematic wedding highlight film links.
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">
@@ -633,7 +633,7 @@ export default function ClientPanel({
                         href={wedding.rawDriveLink}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#e6e1db] px-4 text-[13px] font-semibold"
+                        className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/[0.12] px-4 text-[13px] font-semibold"
                       >
                         RAW Drive <ExternalLink className="h-3.5 w-3.5" />
                       </a>
@@ -643,13 +643,13 @@ export default function ClientPanel({
                         href={wedding.videoLink}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#141414] px-5 text-[13px] font-semibold text-white"
+                        className="inline-flex h-10 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-5 text-[13px] font-semibold text-white"
                       >
                         Watch Highlight Film <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     )}
                     {!wedding.rawDriveLink && !wedding.videoLink && (
-                      <span className="rounded-full bg-[#faf8f6] px-4 py-2 text-[13px] text-[#8a847c]">
+                      <span className="rounded-full bg-[#101015] px-4 py-2 text-[13px] text-[#8d867b]">
                         Will appear here once uploaded by your studio.
                       </span>
                     )}
@@ -665,23 +665,23 @@ export default function ClientPanel({
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="max-w-2xl space-y-5 rounded-[22px] border border-[#efeae6] bg-white p-6 sm:p-7"
+                className="max-w-2xl space-y-5 rounded-[22px] border border-white/[0.09] bg-[#131318] p-6 sm:p-7"
               >
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div>
-                    <p className="text-[12px] text-[#8a847c]">Package Total</p>
+                    <p className="text-[12px] text-[#8d867b]">Package Total</p>
                     <p className="font-serif-display text-[36px] leading-tight">
                       {formatINR(wedding.packageAmount)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[12px] text-[#8a847c]">Amount Paid</p>
+                    <p className="text-[12px] text-[#8d867b]">Amount Paid</p>
                     <p className="font-serif-display text-[36px] leading-tight text-emerald-700">
                       {formatINR(wedding.paidAmount)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[12px] text-[#8a847c]">Balance Due</p>
+                    <p className="text-[12px] text-[#8d867b]">Balance Due</p>
                     <p className="font-serif-display text-[36px] leading-tight text-[#b4392e]">
                       {formatINR(dueAmount)}
                     </p>
@@ -689,11 +689,11 @@ export default function ClientPanel({
                 </div>
 
                 <div>
-                  <div className="mb-1.5 flex justify-between text-[12px] font-medium text-[#6f6a64]">
+                  <div className="mb-1.5 flex justify-between text-[12px] font-medium text-[#a59e94]">
                     <span>Payment completion</span>
                     <span>{paidPct}%</span>
                   </div>
-                  <div className="h-2.5 overflow-hidden rounded-full bg-[#f0ebe6]">
+                  <div className="h-2.5 overflow-hidden rounded-full bg-[#131318]/[0.08]">
                     <div
                       className="h-full rounded-full bg-[#141414] transition-all"
                       style={{ width: `${paidPct}%` }}
@@ -701,7 +701,7 @@ export default function ClientPanel({
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#fff8f0] p-4 text-[13.5px] text-[#6b4f21] border border-[#efe2cf]">
+                <div className="rounded-xl bg-[#d4af72]/12 p-4 text-[13.5px] text-[#edd4a6] border border-[#d4af72]/30">
                   <strong>Couple Full-Album PIN:</strong> <span className="font-mono font-bold tracking-widest">{wedding.pin}</span>
                   <br />
                   Share this PIN only with close family who should view all {wedding.photoCount} photos.
@@ -716,18 +716,18 @@ export default function ClientPanel({
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="flex h-[520px] max-w-3xl flex-col overflow-hidden rounded-[22px] border border-[#efeae6] bg-white shadow-[0_14px_38px_rgba(40,24,16,0.04)]"
+                className="flex h-[520px] max-w-3xl flex-col overflow-hidden rounded-[22px] border border-white/[0.09] bg-[#131318] shadow-[0_14px_38px_rgba(40,24,16,0.04)]"
               >
-                <div className="border-b border-[#f0ebe6] bg-[#faf8f6] px-5 py-4">
-                  <h3 className="text-[16px] font-semibold text-[#141414]">
+                <div className="border-b border-white/[0.08] bg-[#101015] px-5 py-4">
+                  <h3 className="text-[16px] font-semibold text-[#f5f1eb]">
                     Chat with {watermark.studioName}
                   </h3>
-                  <p className="text-[12px] text-[#7a746c]">
+                  <p className="text-[12px] text-[#9c958b]">
                     Messages go directly to your photographer’s Leads inbox.
                   </p>
                 </div>
 
-                <div className="flex-1 space-y-3 overflow-y-auto bg-[#fbfaf8] p-5">
+                <div className="flex-1 space-y-3 overflow-y-auto bg-[#0b0b0e] p-5">
                   {clientThread.map((m) => {
                     const isClient = m.sender === 'client';
                     return (
@@ -738,13 +738,13 @@ export default function ClientPanel({
                         <div
                           className={`max-w-[78%] rounded-2xl px-4 py-2.5 text-[14px] shadow-sm ${
                             isClient
-                              ? 'rounded-br-sm bg-[#141414] text-white'
-                              : 'rounded-bl-sm border border-[#efeae6] bg-white text-[#1a1a1a]'
+                              ? 'rounded-br-sm bg-[#d4af72] text-[#0b0b0e]'
+                              : 'rounded-bl-sm border border-white/[0.09] bg-[#131318] text-[#f5f1eb]'
                           }`}
                         >
                           {m.text}
                         </div>
-                        <span className="mt-1 px-1 text-[10.5px] text-[#8a847c]">
+                        <span className="mt-1 px-1 text-[10.5px] text-[#8d867b]">
                           {isClient ? 'You' : watermark.studioName} · {m.time}
                         </span>
                       </div>
@@ -754,17 +754,17 @@ export default function ClientPanel({
 
                 <form
                   onSubmit={handleChatSubmit}
-                  className="flex gap-2 border-t border-[#f0ebe6] bg-white p-4"
+                  className="flex gap-2 border-t border-white/[0.08] bg-[#131318] p-4"
                 >
                   <input
                     value={chatText}
                     onChange={(e) => setChatText(e.target.value)}
                     placeholder="Ask about album selection, prints, or Drive photos…"
-                    className="h-11 flex-1 rounded-full border border-[#e6e1db] bg-[#faf8f6] px-4 text-[14px] outline-none focus:border-[#141414]"
+                    className="h-11 flex-1 rounded-full border border-white/[0.12] bg-[#101015] px-4 text-[14px] outline-none focus:border-[#d4af72]"
                   />
                   <button
                     type="submit"
-                    className="inline-flex h-11 items-center gap-1.5 rounded-full bg-[#141414] px-5 text-[13.5px] font-semibold text-white cursor-pointer"
+                    className="inline-flex h-11 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[#0b0b0e] px-5 text-[13.5px] font-semibold text-white cursor-pointer"
                   >
                     <Send className="h-3.5 w-3.5" />
                     Send

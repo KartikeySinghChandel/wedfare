@@ -268,17 +268,17 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#fbfaf8] text-[#1a1a1a]">
+    <div className="min-h-screen bg-[#0b0b0e] text-[#f5f1eb]">
       {/* Minimal Header */}
       <header className="mx-auto flex max-w-[1160px] items-center justify-between px-6 py-5">
         <Link
           to="/"
-          className="font-serif-display text-[32px] italic leading-none tracking-[-0.03em] text-[#161616]"
+          className="font-serif-display text-[32px] italic leading-none tracking-[-0.03em] text-[#f5f1eb]"
         >
-          WedFace
+          Aurelia
         </Link>
         <div className="flex items-center gap-4 text-[14px]">
-          <Link to="/" className="inline-flex items-center gap-1.5 text-[#6f6a64] transition hover:text-[#141414]">
+          <Link to="/" className="inline-flex items-center gap-1.5 text-[#a59e94] transition hover:text-[#f5f1eb]">
             <ArrowLeft className="h-3.5 w-3.5" />
             Back home
           </Link>
@@ -293,14 +293,14 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto w-full max-w-[460px]"
         >
-          <div className="rounded-[26px] border border-[#efeae6] bg-white p-7 shadow-[0_28px_70px_rgba(40,24,16,0.07)] sm:p-9">
+          <div className="rounded-[26px] border border-white/[0.09] bg-[#131318] p-7 shadow-[0_28px_70px_rgba(40,24,16,0.07)] sm:p-9">
             {/* Heading */}
             <div className="mb-6">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#fff8f0] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#9f7942] border border-[#efe2cf]">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#d4af72]/12 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#d4af72] border border-[#d4af72]/30">
                 <Sparkles className="h-3 w-3" />
                 {mode === 'guest' ? 'Guest Access' : 'Studio Portal'}
               </div>
-              <h1 className="font-serif-display mt-3 text-[42px] font-normal leading-[1] tracking-[-0.025em] text-[#141414]">
+              <h1 className="font-serif-display mt-3 text-[42px] font-normal leading-[1] tracking-[-0.025em] text-[#f5f1eb]">
                 {mode === 'login' && 'Studio login'}
                 {mode === 'register' && 'Start your first wedding free'}
                 {mode === 'otp-login' && 'Sign in with OTP'}
@@ -314,7 +314,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                     : 'Forgot password?')}
                 {mode === 'guest' && 'Guest sign in'}
               </h1>
-              <p className="mt-2 text-[14px] leading-relaxed text-[#7a746c]">
+              <p className="mt-2 text-[14px] leading-relaxed text-[#9c958b]">
                 {mode === 'login' && 'Manage weddings, auto-watermarks, Google Drive backup, and guest alerts.'}
                 {mode === 'register' && 'One upload, logo watermark, Google Drive sync, and unlimited face scans.'}
                 {mode === 'otp-login' && 'Receive a 6-digit OTP on your WhatsApp number or Gmail address.'}
@@ -341,10 +341,10 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  className="mb-5 rounded-2xl border border-[#e7d6ba] bg-[#fffaf2] px-4 py-3 text-[13px] leading-relaxed text-[#6b4f21]"
+                  className="mb-5 rounded-2xl border border-[#d4af72]/35 bg-[#1a1712] px-4 py-3 text-[13px] leading-relaxed text-[#edd4a6]"
                 >
                   <div className="flex items-start gap-2">
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#a88248]" />
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#d4af72]" />
                     <span>{infoToast}</span>
                   </div>
                 </motion.div>
@@ -370,7 +370,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                   className="space-y-4"
                 >
                   <div>
-                    <label className="mb-1.5 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1.5 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       Email or Gmail
                     </label>
                     <div className="relative">
@@ -381,18 +381,18 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@studio.com"
-                        className="h-12 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] pl-10 pr-4 text-[14.5px] outline-none transition focus:border-[#1b1b1b] focus:bg-white"
+                        className="h-12 w-full rounded-xl border border-white/[0.12] bg-[#101015] pl-10 pr-4 text-[14.5px] outline-none transition focus:border-[#d4af72] focus:bg-[#131318]"
                       />
                     </div>
                   </div>
 
                   <div>
                     <div className="mb-1.5 flex items-center justify-between">
-                      <label className="text-[12.5px] font-semibold text-[#3a3a3a]">Password</label>
+                      <label className="text-[12.5px] font-semibold text-[#d4cdc3]">Password</label>
                       <button
                         type="button"
                         onClick={() => switchMode('forgot')}
-                        className="text-[12.5px] font-semibold text-[#9f7942] transition hover:text-[#1b1b1b] cursor-pointer"
+                        className="text-[12.5px] font-semibold text-[#d4af72] transition hover:text-[#edd4a6] cursor-pointer"
                       >
                         Forgot password?
                       </button>
@@ -405,12 +405,12 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="h-12 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] pl-10 pr-11 text-[14.5px] outline-none transition focus:border-[#1b1b1b] focus:bg-white"
+                        className="h-12 w-full rounded-xl border border-white/[0.12] bg-[#101015] pl-10 pr-11 text-[14.5px] outline-none transition focus:border-[#d4af72] focus:bg-[#131318]"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPass((s) => !s)}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8a847c] hover:text-[#141414] cursor-pointer"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8d867b] hover:text-[#f5f1eb] cursor-pointer"
                         aria-label="Toggle password visibility"
                       >
                         {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -420,7 +420,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
 
                   <button
                     type="submit"
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1b1b1b] text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(27,27,27,0.16)] transition hover:bg-[#2f2f2f] cursor-pointer"
+                    className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#d4af72] text-[#0b0b0e] text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(27,27,27,0.16)] transition hover:brightness-110 cursor-pointer"
                   >
                     Login <ArrowRight className="h-4 w-4" />
                   </button>
@@ -428,18 +428,18 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                   <button
                     type="button"
                     onClick={() => switchMode('otp-login')}
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#e6e1db] bg-white text-[14px] font-semibold text-[#1b1b1b] transition hover:bg-[#faf8f6] cursor-pointer"
+                    className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-[#131318] text-[14px] font-semibold text-[#edd4a6] transition hover:bg-[#101015] cursor-pointer"
                   >
-                    <Smartphone className="h-4 w-4 text-[#a88248]" />
+                    <Smartphone className="h-4 w-4 text-[#d4af72]" />
                     Login with WhatsApp / Email OTP
                   </button>
 
-                  <div className="border-t border-[#f0ebe6] pt-4 text-center text-[13.5px] text-[#7a746c]">
+                  <div className="border-t border-white/[0.08] pt-4 text-center text-[13.5px] text-[#9c958b]">
                     New here?{' '}
                     <button
                       type="button"
                       onClick={() => switchMode('register')}
-                      className="font-semibold text-[#1b1b1b] underline underline-offset-4 cursor-pointer"
+                      className="font-semibold text-[#edd4a6] underline underline-offset-4 cursor-pointer"
                     >
                       Create a free account
                     </button>
@@ -459,7 +459,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                   className="space-y-3.5"
                 >
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       Studio name
                     </label>
                     <input
@@ -468,12 +468,12 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                       value={studioName}
                       onChange={(e) => setStudioName(e.target.value)}
                       placeholder="Aarav Films Studio"
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-4 text-[14px] outline-none focus:border-[#1b1b1b] focus:bg-white"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-4 text-[14px] outline-none focus:border-[#d4af72] focus:bg-[#131318]"
                     />
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                      <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                         Your name
                       </label>
                       <input
@@ -482,11 +482,11 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                         value={ownerName}
                         onChange={(e) => setOwnerName(e.target.value)}
                         placeholder="Aarav Sharma"
-                        className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-4 text-[14px] outline-none focus:border-[#1b1b1b] focus:bg-white"
+                        className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-4 text-[14px] outline-none focus:border-[#d4af72] focus:bg-[#131318]"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                      <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                         WhatsApp number
                       </label>
                       <input
@@ -494,12 +494,12 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="98765 43210"
-                        className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-4 text-[14px] outline-none focus:border-[#1b1b1b] focus:bg-white"
+                        className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-4 text-[14px] outline-none focus:border-[#d4af72] focus:bg-[#131318]"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       Email / Gmail
                     </label>
                     <input
@@ -508,11 +508,11 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@gmail.com"
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-4 text-[14px] outline-none focus:border-[#1b1b1b] focus:bg-white"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-4 text-[14px] outline-none focus:border-[#d4af72] focus:bg-[#131318]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       Create password
                     </label>
                     <input
@@ -521,22 +521,22 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Min. 6 characters"
-                      className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-4 text-[14px] outline-none focus:border-[#1b1b1b] focus:bg-white"
+                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-4 text-[14px] outline-none focus:border-[#d4af72] focus:bg-[#131318]"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1b1b1b] text-[15px] font-semibold text-white transition hover:bg-[#2f2f2f] cursor-pointer"
+                    className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#d4af72] text-[#0b0b0e] text-[15px] font-semibold text-white transition hover:brightness-110 cursor-pointer"
                   >
                     Create free studio account <ArrowRight className="h-4 w-4" />
                   </button>
-                  <p className="text-center text-[13px] text-[#7a746c]">
+                  <p className="text-center text-[13px] text-[#9c958b]">
                     Already have an account?{' '}
                     <button
                       type="button"
                       onClick={() => switchMode('login')}
-                      className="font-semibold text-[#1b1b1b] underline underline-offset-4 cursor-pointer"
+                      className="font-semibold text-[#edd4a6] underline underline-offset-4 cursor-pointer"
                     >
                       Login
                     </button>
@@ -556,7 +556,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                   {resetStep === 'request' && (
                     <form onSubmit={handleResetRequest} className="space-y-4">
                       {/* Channel Toggle */}
-                      <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#f4f0ec] p-1">
+                      <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#131318]/[0.07] p-1">
                         <button
                           type="button"
                           onClick={() => {
@@ -565,8 +565,8 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                           }}
                           className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold transition cursor-pointer ${
                             channel === 'phone'
-                              ? 'bg-white text-[#141414] shadow-sm'
-                              : 'text-[#6f6a64] hover:text-[#141414]'
+                              ? 'bg-[#131318] text-[#f5f1eb] shadow-sm'
+                              : 'text-[#a59e94] hover:text-[#f5f1eb]'
                           }`}
                         >
                           <Phone className="h-3.5 w-3.5" />
@@ -580,8 +580,8 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                           }}
                           className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold transition cursor-pointer ${
                             channel === 'email'
-                              ? 'bg-white text-[#141414] shadow-sm'
-                              : 'text-[#6f6a64] hover:text-[#141414]'
+                              ? 'bg-[#131318] text-[#f5f1eb] shadow-sm'
+                              : 'text-[#a59e94] hover:text-[#f5f1eb]'
                           }`}
                         >
                           <Mail className="h-3.5 w-3.5" />
@@ -590,7 +590,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                       </div>
 
                       <div>
-                        <label className="mb-1.5 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                        <label className="mb-1.5 block text-[12.5px] font-semibold text-[#d4cdc3]">
                           {channel === 'phone'
                             ? 'Registered WhatsApp / Mobile number'
                             : 'Registered Gmail / Email address'}
@@ -608,23 +608,23 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                           placeholder={
                             channel === 'phone' ? '98765 43210' : 'you@gmail.com'
                           }
-                          className="h-12 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-4 text-[14.5px] outline-none focus:border-[#1b1b1b] focus:bg-white"
+                          className="h-12 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-4 text-[14.5px] outline-none focus:border-[#d4af72] focus:bg-[#131318]"
                         />
                       </div>
 
                       <button
                         type="submit"
-                        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1b1b1b] text-[15px] font-semibold text-white transition hover:bg-[#2f2f2f] cursor-pointer"
+                        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#d4af72] text-[#0b0b0e] text-[15px] font-semibold text-white transition hover:brightness-110 cursor-pointer"
                       >
                         Send OTP <ArrowRight className="h-4 w-4" />
                       </button>
 
-                      <p className="border-t border-[#f0ebe6] pt-4 text-center text-[13.5px] text-[#7a746c]">
+                      <p className="border-t border-white/[0.08] pt-4 text-center text-[13.5px] text-[#9c958b]">
                         Remembered your password?{' '}
                         <button
                           type="button"
                           onClick={() => switchMode('login')}
-                          className="font-semibold text-[#1b1b1b] underline underline-offset-4 cursor-pointer"
+                          className="font-semibold text-[#edd4a6] underline underline-offset-4 cursor-pointer"
                         >
                           Login
                         </button>
@@ -635,7 +635,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                   {resetStep === 'verify' && (
                     <form onSubmit={handleResetVerify} className="space-y-4">
                       <div>
-                        <label className="mb-2 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                        <label className="mb-2 block text-[12.5px] font-semibold text-[#d4cdc3]">
                           Enter 6-digit OTP
                         </label>
                         <OtpInput value={enteredOtp} onChange={setEnteredOtp} />
@@ -643,16 +643,16 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
 
                       <button
                         type="submit"
-                        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1b1b1b] text-[15px] font-semibold text-white transition hover:bg-[#2f2f2f] cursor-pointer"
+                        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#d4af72] text-[#0b0b0e] text-[15px] font-semibold text-white transition hover:brightness-110 cursor-pointer"
                       >
                         Verify OTP <ArrowRight className="h-4 w-4" />
                       </button>
 
-                      <div className="flex items-center justify-between text-[13px] text-[#7a746c]">
+                      <div className="flex items-center justify-between text-[13px] text-[#9c958b]">
                         <button
                           type="button"
                           onClick={() => setResetStep('request')}
-                          className="hover:text-[#141414] cursor-pointer"
+                          className="hover:text-[#f5f1eb] cursor-pointer"
                         >
                           Change {channel === 'phone' ? 'number' : 'email'}
                         </button>
@@ -660,7 +660,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                           type="button"
                           disabled={countdown > 0}
                           onClick={() => triggerSendOtp(otpTarget, channel)}
-                          className="font-semibold text-[#1b1b1b] disabled:text-[#a8a29b] cursor-pointer disabled:cursor-not-allowed"
+                          className="font-semibold text-[#edd4a6] disabled:text-[#a8a29b] cursor-pointer disabled:cursor-not-allowed"
                         >
                           {countdown > 0 ? `Resend in ${countdown}s` : 'Resend OTP'}
                         </button>
@@ -671,7 +671,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                   {resetStep === 'new-password' && (
                     <form onSubmit={handleSetNewPassword} className="space-y-4">
                       <div>
-                        <label className="mb-1.5 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                        <label className="mb-1.5 block text-[12.5px] font-semibold text-[#d4cdc3]">
                           New password
                         </label>
                         <input
@@ -681,7 +681,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
                           placeholder="Create a strong password"
-                          className="h-12 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-4 text-[14.5px] outline-none focus:border-[#1b1b1b] focus:bg-white"
+                          className="h-12 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-4 text-[14.5px] outline-none focus:border-[#d4af72] focus:bg-[#131318]"
                         />
                         {/* Strength bar */}
                         <div className="mt-2 flex gap-1">
@@ -693,7 +693,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                                   ? passwordStrength >= 3
                                     ? 'bg-emerald-500'
                                     : 'bg-amber-500'
-                                  : 'bg-[#ebe6e0]'
+                                  : 'bg-white/[0.08]'
                               }`}
                             />
                           ))}
@@ -701,7 +701,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                       </div>
 
                       <div>
-                        <label className="mb-1.5 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                        <label className="mb-1.5 block text-[12.5px] font-semibold text-[#d4cdc3]">
                           Confirm new password
                         </label>
                         <input
@@ -710,13 +710,13 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                           value={confirmPassword}
                           onChange={(e) => setConfirmPassword(e.target.value)}
                           placeholder="Re-enter your new password"
-                          className="h-12 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-4 text-[14.5px] outline-none focus:border-[#1b1b1b] focus:bg-white"
+                          className="h-12 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-4 text-[14.5px] outline-none focus:border-[#d4af72] focus:bg-[#131318]"
                         />
                       </div>
 
                       <button
                         type="submit"
-                        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1b1b1b] text-[15px] font-semibold text-white transition hover:bg-[#2f2f2f] cursor-pointer"
+                        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#d4af72] text-[#0b0b0e] text-[15px] font-semibold text-white transition hover:brightness-110 cursor-pointer"
                       >
                         Save new password <ArrowRight className="h-4 w-4" />
                       </button>
@@ -728,13 +728,13 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                       <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
                         <CheckCircle2 className="h-7 w-7" />
                       </div>
-                      <p className="text-[14px] text-[#6f6a64]">
-                        Your password for <strong className="text-[#141414]">{otpTarget}</strong> has been updated.
+                      <p className="text-[14px] text-[#a59e94]">
+                        Your password for <strong className="text-[#f5f1eb]">{otpTarget}</strong> has been updated.
                       </p>
                       <button
                         type="button"
                         onClick={() => switchMode('login')}
-                        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1b1b1b] text-[15px] font-semibold text-white transition hover:bg-[#2f2f2f] cursor-pointer"
+                        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#d4af72] text-[#0b0b0e] text-[15px] font-semibold text-white transition hover:brightness-110 cursor-pointer"
                       >
                         Back to Login <ArrowRight className="h-4 w-4" />
                       </button>
@@ -754,7 +754,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                   onSubmit={mode === 'otp-login' ? handleOtpLoginVerify : handleGuestSubmit}
                   className="space-y-4"
                 >
-                  <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#f4f0ec] p-1">
+                  <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#131318]/[0.07] p-1">
                     <button
                       type="button"
                       onClick={() => {
@@ -764,8 +764,8 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                       }}
                       className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold transition cursor-pointer ${
                         channel === 'phone'
-                          ? 'bg-white text-[#141414] shadow-sm'
-                          : 'text-[#6f6a64] hover:text-[#141414]'
+                          ? 'bg-[#131318] text-[#f5f1eb] shadow-sm'
+                          : 'text-[#a59e94] hover:text-[#f5f1eb]'
                       }`}
                     >
                       <Phone className="h-3.5 w-3.5" />
@@ -780,8 +780,8 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                       }}
                       className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold transition cursor-pointer ${
                         channel === 'email'
-                          ? 'bg-white text-[#141414] shadow-sm'
-                          : 'text-[#6f6a64] hover:text-[#141414]'
+                          ? 'bg-[#131318] text-[#f5f1eb] shadow-sm'
+                          : 'text-[#a59e94] hover:text-[#f5f1eb]'
                       }`}
                     >
                       <Mail className="h-3.5 w-3.5" />
@@ -790,7 +790,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                    <label className="mb-1.5 block text-[12.5px] font-semibold text-[#d4cdc3]">
                       {channel === 'phone' ? 'WhatsApp number' : 'Email / Gmail'}
                     </label>
                     <input
@@ -805,13 +805,13 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                       placeholder={
                         channel === 'phone' ? '98765 43210' : 'you@gmail.com'
                       }
-                      className="h-12 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-4 text-[14.5px] outline-none focus:border-[#1b1b1b] focus:bg-white"
+                      className="h-12 w-full rounded-xl border border-white/[0.12] bg-[#101015] px-4 text-[14.5px] outline-none focus:border-[#d4af72] focus:bg-[#131318]"
                     />
                   </div>
 
                   {otpSent && (
                     <div>
-                      <label className="mb-2 block text-[12.5px] font-semibold text-[#3a3a3a]">
+                      <label className="mb-2 block text-[12.5px] font-semibold text-[#d4cdc3]">
                         Enter 6-digit OTP
                       </label>
                       <OtpInput value={enteredOtp} onChange={setEnteredOtp} />
@@ -820,18 +820,18 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
 
                   <button
                     type="submit"
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1b1b1b] text-[15px] font-semibold text-white transition hover:bg-[#2f2f2f] cursor-pointer"
+                    className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#d4af72] text-[#0b0b0e] text-[15px] font-semibold text-white transition hover:brightness-110 cursor-pointer"
                   >
                     {otpSent ? 'Verify & Continue' : 'Send OTP'} <ArrowRight className="h-4 w-4" />
                   </button>
 
                   {mode === 'otp-login' && (
-                    <p className="border-t border-[#f0ebe6] pt-4 text-center text-[13.5px] text-[#7a746c]">
+                    <p className="border-t border-white/[0.08] pt-4 text-center text-[13.5px] text-[#9c958b]">
                       Prefer password?{' '}
                       <button
                         type="button"
                         onClick={() => switchMode('login')}
-                        className="font-semibold text-[#1b1b1b] underline underline-offset-4 cursor-pointer"
+                        className="font-semibold text-[#edd4a6] underline underline-offset-4 cursor-pointer"
                       >
                         Login with password
                       </button>
@@ -848,7 +848,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.12 }}
-          className="relative hidden overflow-hidden rounded-[28px] border border-[#efeae6] bg-[#141414] shadow-[0_32px_80px_rgba(32,18,10,0.14)] lg:block lg:h-[620px]"
+          className="relative hidden overflow-hidden rounded-[28px] border border-white/[0.09] bg-[#141414] shadow-[0_32px_80px_rgba(32,18,10,0.14)] lg:block lg:h-[620px]"
         >
           <img
             src="/images/wedding-hero-1.png"
@@ -861,7 +861,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
           <motion.div
             animate={{ y: [0, -8, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute right-6 top-6 flex items-center gap-3 rounded-2xl border border-white/20 bg-white/15 px-4 py-3 text-white backdrop-blur-md"
+            className="absolute right-6 top-6 flex items-center gap-3 rounded-2xl border border-white/20 bg-[#131318]/15 px-4 py-3 text-white backdrop-blur-md"
           >
             <img
               src="/images/wedding-hero-2.png"
@@ -880,7 +880,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
             </p>
             <div className="mt-4 flex items-center justify-between text-[13px] text-white/80">
               <span>Anvi & Kabir · Udaipur Palace</span>
-              <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1 backdrop-blur-sm">
+              <span className="rounded-full border border-white/25 bg-[#131318]/10 px-3 py-1 backdrop-blur-sm">
                 184 photos · Drive synced
               </span>
             </div>
