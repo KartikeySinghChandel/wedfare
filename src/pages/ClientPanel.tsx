@@ -13,13 +13,14 @@ import {
   Home,
   Image as ImageIcon,
   Lock,
+  LogOut,
   MessageCircle,
   QrCode,
   ScanFace,
   Send,
   Sparkles,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import ClientQrModal from '../components/studio/ClientQrModal';
 import QrScannerModal from '../components/QrScannerModal';
 import {
@@ -40,6 +41,7 @@ interface ClientPanelProps {
 }
 
 const STAGES: WeddingRecord['stage'][] = ['Booked', 'Shooting', 'Editing', 'Delivered'];
+const CLIENT_SESSION_KEY = 'wedfare_client_session_v1';
 
 export default function ClientPanel({
   weddings,
@@ -48,7 +50,34 @@ export default function ClientPanel({
   onToggleLike,
   onSendClientMessage,
 }: ClientPanelProps) {
-  const [selectedId, setSelectedId] = useState(weddings[0]?.id || '');
+  const [searchParams] = useSearchParams();
+  const [selectedId, setSelectedId] = useState<string>(() => {
+    const qCode = (searchParams.get('code') || '').trim().toUpperCase();
+    const qPin = (searchParams.get('pin') || '').trim();
+    if (qCode && qPin) {
+      const match = weddings.find(
+        (w) => w.code.toUpperCase() === qCode && w.pin.trim() === qPin
+      );
+      if (match) {
+        try {
+          sessionStorage.setItem(CLIENT_SESSION_KEY, match.id);
+        } catch {
+          // ignore
+        }
+        return match.id;
+      }
+    }
+    try {
+      const saved = sessionStorage.getItem(CLIENT_SESSION_KEY);
+      if (saved && weddings.some((w) => w.id === saved)) return saved;
+    } catch {
+      // ignore
+    }
+    return '';
+  });
+  const [authCode, setAuthCode] = useState((searchParams.get('code') || '').toUpperCase());
+  const [authPin, setAuthPin] = useState('');
+  const [authError, setAuthError] = useState('');
   const [tab, setTab] = useState<ClientTab>('overview');
   const [photoFilter, setPhotoFilter] = useState<'all' | 'matched' | 'liked'>('all');
   const [qrOpen, setQrOpen] = useState(false);
@@ -59,12 +88,13 @@ export default function ClientPanel({
   const [toast, setToast] = useState('');
 
   const wedding = useMemo(
-    () => weddings.find((w) => w.id === selectedId) || weddings[0],
+    () => weddings.find((w) => w.id === selectedId) || null,
     [weddings, selectedId]
   );
 
   // Match any existing conversation thread for this client (or show a clean starter)
   const clientThread = useMemo(() => {
+    if (!wedding) return [];
     const match = leads.find(
       (l) => l.name.toLowerCase() === wedding.couple.toLowerCase()
     );
@@ -78,7 +108,115 @@ export default function ClientPanel({
         },
       ]
     );
-  }, [leads, wedding.couple]);
+  }, [leads, wedding]);
+
+  function handleClientLogin(e: React.FormEvent) {
+    e.preventDefault();
+    const cleanCode = authCode.trim().toUpperCase();
+    const cleanPin = authPin.trim();
+    const match = weddings.find(
+      (w) => w.code.toUpperCase() === cleanCode && w.pin.trim() === cleanPin
+    );
+    if (!match) {
+      setAuthError('Invalid Event Code or PIN. Please check the credentials shared by your studio.');
+      return;
+    }
+    setAuthError('');
+    setSelectedId(match.id);
+    setScanDone(false);
+    setPhotoFilter('all');
+    try {
+      sessionStorage.setItem(CLIENT_SESSION_KEY, match.id);
+    } catch {
+      // ignore
+    }
+  }
+
+  function handleClientLogout() {
+    setSelectedId('');
+    setAuthPin('');
+    setAuthError('');
+    setScanDone(false);
+    setPhotoFilter('all');
+    try {
+      sessionStorage.removeItem(CLIENT_SESSION_KEY);
+    } catch {
+      // ignore
+    }
+  }
+
+  if (!wedding) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#0b0b0e] px-5 text-[#f5f1eb]">
+        <div className="w-full max-w-[440px] rounded-[28px] border border-white/[0.12] bg-[#131318] p-8 shadow-2xl">
+          <div className="mb-7 text-center">
+            <p className="font-serif-display text-[38px] italic leading-none text-[#f5f1eb]">
+              Aurelia
+            </p>
+            <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d4af72]">
+              <Lock className="h-3 w-3" /> Private Client Portal
+            </p>
+            <p className="mt-3 text-[13px] leading-relaxed text-[#a69f96]">
+              Enter your unique Event Code and PIN to access only your own wedding photos and album details.
+            </p>
+          </div>
+
+          <form onSubmit={handleClientLogin} className="space-y-4">
+            <div>
+              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c7bfb4]">
+                Event Code
+              </label>
+              <input
+                type="text"
+                value={authCode}
+                onChange={(e) => {
+                  setAuthCode(e.target.value.toUpperCase());
+                  if (authError) setAuthError('');
+                }}
+                placeholder="e.g. AARAV-2026"
+                required
+                className="h-11 w-full rounded-xl border border-white/15 bg-[#0b0b0e] px-4 text-[14px] tracking-[0.06em] text-[#f5f1eb] outline-none focus:border-[#d4af72]"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c7bfb4]">
+                Private PIN
+              </label>
+              <input
+                type="password"
+                value={authPin}
+                onChange={(e) => {
+                  setAuthPin(e.target.value);
+                  if (authError) setAuthError('');
+                }}
+                placeholder="Enter your private PIN"
+                required
+                className="h-11 w-full rounded-xl border border-white/15 bg-[#0b0b0e] px-4 text-[14px] tracking-[0.1em] text-[#f5f1eb] outline-none focus:border-[#d4af72]"
+              />
+            </div>
+
+            {authError && (
+              <p className="rounded-xl border border-red-400/30 bg-red-500/10 px-3.5 py-2.5 text-[12.5px] text-red-200">
+                {authError}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="mt-2 h-11 w-full rounded-full bg-gradient-to-r from-[#d4af72] to-[#b89150] text-[12px] font-bold uppercase tracking-[0.18em] text-[#0b0b0e] transition hover:brightness-110 cursor-pointer"
+            >
+              Access My Photos
+            </button>
+          </form>
+
+          <p className="mt-6 text-center text-[12px] text-[#8c857c]">
+            Each client account is locked exclusively to its own private event gallery.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   function showToast(msg: string) {
     setToast(msg);
@@ -178,21 +316,18 @@ export default function ClientPanel({
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5">
-                <select
-                  value={wedding.id}
-                  onChange={(e) => {
-                    setSelectedId(e.target.value);
-                    setScanDone(false);
-                    setPhotoFilter('all');
-                  }}
-                  className="h-9 rounded-full border border-white/[0.14] bg-[#131318] px-3.5 text-[12px] font-medium text-[#f5f1eb] outline-none"
+                <span className="inline-flex h-9 items-center gap-2 rounded-full border border-white/[0.14] bg-[#131318] px-3.5 text-[12px] font-medium text-[#f5f1eb]">
+                  <Lock className="h-3 w-3 text-[#d4af72]" />
+                  {wedding.couple}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleClientLogout}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-[#131318] px-3.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#c7bfb4] hover:border-white/30 hover:text-white cursor-pointer"
                 >
-                  {weddings.map((w) => (
-                    <option key={w.id} value={w.id}>
-                      {w.couple}
-                    </option>
-                  ))}
-                </select>
+                  <LogOut className="h-3.5 w-3.5" />
+                  Sign Out
+                </button>
                 <button
                   type="button"
                   onClick={() => setScannerOpen(true)}
