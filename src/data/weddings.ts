@@ -42,6 +42,7 @@ export interface WeddingRecord {
   coverImage: string;
   coverDesign: CoverDesign;
   watermarkEnabled: boolean;
+  allowDownload: boolean;
   driveFolder: string;
   driveLink: string;
   rawDriveLink?: string;
@@ -433,6 +434,7 @@ export const INITIAL_WEDDINGS: WeddingRecord[] = [
       overlayOpacity: 0.45,
     },
     watermarkEnabled: true,
+    allowDownload: true,
     driveFolder: 'Google Drive / WedFace / Anvi-Kabir-Udaipur',
     driveLink: 'https://drive.google.com/drive/folders/anvi-kabir-udaipur-demo',
     rawDriveLink: '',
@@ -468,6 +470,7 @@ export const INITIAL_WEDDINGS: WeddingRecord[] = [
       overlayOpacity: 0.5,
     },
     watermarkEnabled: true,
+    allowDownload: false,
     driveFolder: 'Google Drive / WedFace / Meher-Arjun-Jaipur',
     driveLink: 'https://drive.google.com/drive/folders/meher-arjun-jaipur-demo',
     guestsNotified: 88,
@@ -501,6 +504,7 @@ export const INITIAL_WEDDINGS: WeddingRecord[] = [
       overlayOpacity: 0.35,
     },
     watermarkEnabled: true,
+    allowDownload: true,
     driveFolder: 'Google Drive / WedFace / Riya-Birthday-Delhi',
     driveLink: 'https://drive.google.com/drive/folders/riya-birthday-delhi-demo',
     guestsNotified: 52,
@@ -588,7 +592,11 @@ export function loadWeddings(): WeddingRecord[] {
     const raw = localStorage.getItem(STORAGE_KEYS.weddings);
     if (!raw) return INITIAL_WEDDINGS;
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : INITIAL_WEDDINGS;
+    if (!Array.isArray(parsed) || parsed.length === 0) return INITIAL_WEDDINGS;
+    return parsed.map((item) => ({
+      ...item,
+      allowDownload: item.allowDownload !== undefined ? item.allowDownload : true,
+    }));
   } catch {
     return INITIAL_WEDDINGS;
   }

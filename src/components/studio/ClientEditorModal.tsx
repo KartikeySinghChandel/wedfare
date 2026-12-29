@@ -72,10 +72,11 @@ export default function ClientEditorModal({
     }
   );
 
-  // Google Drive links state
+  // Google Drive links & download access state
   const [driveLink, setDriveLink] = useState(initial?.driveLink || '');
   const [rawDriveLink, setRawDriveLink] = useState(initial?.rawDriveLink || '');
   const [videoLink, setVideoLink] = useState(initial?.videoLink || '');
+  const [allowDownload, setAllowDownload] = useState(initial?.allowDownload ?? true);
 
   function handleCoverUpload(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -114,6 +115,7 @@ export default function ClientEditorModal({
         title: coverDesign.title.trim() || safeCouple,
       },
       watermarkEnabled: initial?.watermarkEnabled ?? true,
+      allowDownload,
       driveFolder:
         initial?.driveFolder ||
         `Google Drive / WedFace / ${safeCouple.replace(/[^A-Za-z0-9]+/g, '-')}`,
@@ -663,6 +665,28 @@ export default function ClientEditorModal({
                         className="h-11 w-full rounded-xl border border-[#e6e1db] bg-[#faf8f6] px-3.5 text-[14px] outline-none focus:border-[#1b1b1b]"
                       />
                     </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#efe2cf] bg-[#fff8f0] p-4">
+                    <div>
+                      <h4 className="text-[14px] font-semibold text-[#141414]">
+                        Allow Client to Download Photos
+                      </h4>
+                      <p className="mt-0.5 text-[12.5px] text-[#6f6a64]">
+                        Turn OFF for View Only mode — client can see & heart photos but cannot download files or open Drive links.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setAllowDownload((v) => !v)}
+                      className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-[12.5px] font-semibold transition cursor-pointer ${
+                        allowDownload
+                          ? 'bg-emerald-600 text-white'
+                          : 'bg-[#141414] text-white'
+                      }`}
+                    >
+                      {allowDownload ? 'Download ON' : 'View Only'}
+                    </button>
                   </div>
 
                   <div className="flex items-center gap-3 rounded-2xl border border-dashed border-[#cfc7be] bg-[#fff8f0]/60 p-5 text-[13px] text-[#6f6a64]">

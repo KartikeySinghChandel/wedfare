@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Cloud,
   Copy,
+  Download,
   ExternalLink,
   Gem,
   HardDrive,
@@ -152,6 +153,22 @@ export default function StudioDashboard({
     showToast('Client Google Drive link updated!');
   }
 
+  function toggleClientDownload(weddingId: string) {
+    const target = weddings.find((w) => w.id === weddingId);
+    if (!target) return;
+    const nextAllow = !target.allowDownload;
+    onUpdateWeddings(
+      weddings.map((w) =>
+        w.id === weddingId ? { ...w, allowDownload: nextAllow } : w
+      )
+    );
+    showToast(
+      nextAllow
+        ? `Download ENABLED for ${target.couple}`
+        : `Download DISABLED (View Only) for ${target.couple}`
+    );
+  }
+
   function handleConvertLeadToClient(lead: LeadRecord) {
     const code = generateWeddingCode(lead.name);
     const numBudget = Number(lead.budget.replace(/\D/g, '')) || 100000;
@@ -183,6 +200,7 @@ export default function StudioDashboard({
         overlayOpacity: 0.45,
       },
       watermarkEnabled: true,
+      allowDownload: false,
       driveFolder: `Google Drive / WedFace / ${lead.name.replace(/[^A-Za-z0-9]+/g, '-')}`,
       driveLink: '',
       guestsNotified: 0,
@@ -528,9 +546,38 @@ export default function StudioDashboard({
                             </div>
                           </div>
 
-                          {/* Drive Link Row right below each client */}
+                          {/* Drive Link + Download Permission Switch right below each client */}
                           <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-[#ebe6e0] pt-3">
-                            <HardDrive className="h-4 w-4 shrink-0 text-[#a88248]" />
+                            <button
+                              type="button"
+                              onClick={() => toggleClientDownload(w.id)}
+                              className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-xl border px-3 text-[12px] font-semibold transition cursor-pointer ${
+                                w.allowDownload
+                                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                                  : 'border-[#e6d0cc] bg-[#fdf4f3] text-[#a63d32] hover:bg-[#fae8e6]'
+                              }`}
+                              title="Toggle whether this client can download photos"
+                            >
+                              {w.allowDownload ? (
+                                <Download className="h-3.5 w-3.5" />
+                              ) : (
+                                <Lock className="h-3.5 w-3.5" />
+                              )}
+                              <span>{w.allowDownload ? 'Download: ON' : 'View Only: NO Download'}</span>
+                              <span
+                                className={`relative inline-flex h-4 w-7 items-center rounded-full transition ${
+                                  w.allowDownload ? 'bg-emerald-600' : 'bg-[#c9b7b4]'
+                                }`}
+                              >
+                                <span
+                                  className={`inline-block h-3 w-3 transform rounded-full bg-white transition ${
+                                    w.allowDownload ? 'translate-x-3.5' : 'translate-x-0.5'
+                                  }`}
+                                />
+                              </span>
+                            </button>
+
+                            <HardDrive className="ml-1 h-4 w-4 shrink-0 text-[#a88248]" />
                             <input
                               value={inlineDriveMap[w.id] ?? w.driveLink}
                               onChange={(e) =>

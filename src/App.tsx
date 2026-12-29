@@ -24,7 +24,7 @@ import StudioDashboard from './pages/StudioDashboard';
 import GuestAlbumPage from './pages/GuestAlbumPage';
 import ClientPanel from './pages/ClientPanel';
 
-const IG_SESSION_KEY = 'wedface_ig_followed_session_v1';
+const CLIENT_IG_KEY = 'wedface_client_ig_followed_v1';
 
 export default function App() {
   const [user, setUser] = useState<StudioUser | null>(() => loadStudioUser());
@@ -32,9 +32,9 @@ export default function App() {
   const [watermark, setWatermark] = useState<WatermarkSettings>(() => loadWatermark());
   const [igGate, setIgGate] = useState<InstagramGateSettings>(() => loadIgGate());
   const [leads, setLeads] = useState<LeadRecord[]>(() => loadLeads());
-  const [igFollowed, setIgFollowed] = useState<boolean>(() => {
+  const [clientIgFollowed, setClientIgFollowed] = useState<boolean>(() => {
     try {
-      return sessionStorage.getItem(IG_SESSION_KEY) === 'true';
+      return sessionStorage.getItem(CLIENT_IG_KEY) === 'true';
     } catch {
       return false;
     }
@@ -48,18 +48,12 @@ export default function App() {
   function handleLogout() {
     setUser(null);
     saveStudioUser(null);
-    setIgFollowed(false);
-    try {
-      sessionStorage.removeItem(IG_SESSION_KEY);
-    } catch {
-      // ignore
-    }
   }
 
-  function handleIgUnlocked() {
-    setIgFollowed(true);
+  function handleClientIgUnlocked() {
+    setClientIgFollowed(true);
     try {
-      sessionStorage.setItem(IG_SESSION_KEY, 'true');
+      sessionStorage.setItem(CLIENT_IG_KEY, 'true');
     } catch {
       // ignore
     }
@@ -147,7 +141,8 @@ export default function App() {
     }
   }
 
-  const mustFollowIg = Boolean(user && igGate.enabled && !igFollowed);
+  // Instagram follow gate applies ONLY to Client Panel & Guest Album — NEVER to Studio Owner!
+  const clientMustFollowIg = igGate.enabled && !clientIgFollowed;
 
   return (
     <BrowserRouter>
@@ -166,19 +161,11 @@ export default function App() {
           path="/guest-login"
           element={<AuthPage initialMode="guest" onAuth={handleAuth} />}
         />
+        {/* Studio Owner goes DIRECTLY to Dashboard — NO Instagram follow gate! */}
         <Route
           path="/dashboard"
           element={
-            !user ? (
-              <Navigate to="/login" replace />
-            ) : mustFollowIg ? (
-              <InstagramFollowGateScreen
-                igGate={igGate}
-                userName={user.ownerName}
-                onUnlocked={handleIgUnlocked}
-                onLogout={handleLogout}
-              />
-            ) : (
+            user ? (
               <StudioDashboard
                 user={user}
                 weddings={weddings}
@@ -192,19 +179,30 @@ export default function App() {
                 onUpdateUser={handleAuth}
                 onLogout={handleLogout}
               />
+            ) : (
+              <Navigate to="/login" replace />
             )
           }
         />
+        {/* Client Panel enforces mandatory Instagram Follow Gate when enabled */}
         <Route
           path="/client"
           element={
-            <ClientPanel
-              weddings={weddings}
-              watermark={watermark}
-              leads={leads}
-              onToggleLike={handleToggleLike}
-              onSendClientMessage={handleSendClientMessage}
-            />
+            clientMustFollowIg ? (
+              <InstagramFollowGateScreen
+                igGate={igGate}
+                targetLabel="your Client Portal"
+                onUnlocked={handleClientIgUnlocked}
+              />
+            ) : (
+              <ClientPanel
+                weddings={weddings}
+                watermark={watermark}
+                leads={leads}
+                onToggleLike={handleToggleLike}
+                onSendClientMessage={handleSendClientMessage}
+              />
+            )
           }
         />
         <Route

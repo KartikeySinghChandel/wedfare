@@ -12,6 +12,7 @@ import {
   Heart,
   Home,
   Image as ImageIcon,
+  Lock,
   MessageCircle,
   QrCode,
   ScanFace,
@@ -340,9 +341,11 @@ export default function ClientPanel({
                   >
                     <p className="text-[12px] text-[#8a847c]">Google Drive</p>
                     <p className="font-serif-display mt-1 text-[34px] leading-none">
-                      {wedding.driveLink ? 'Ready' : 'Soon'}
+                      {!wedding.allowDownload ? 'Locked' : wedding.driveLink ? 'Ready' : 'Soon'}
                     </p>
-                    <p className="mt-1 text-[11.5px] text-[#6f6a64]">High-res download</p>
+                    <p className="mt-1 text-[11.5px] text-[#6f6a64]">
+                      {wedding.allowDownload ? 'High-res download' : 'View only mode'}
+                    </p>
                   </button>
                   <button
                     type="button"
@@ -419,9 +422,16 @@ export default function ClientPanel({
                       </button>
                     ))}
                   </div>
-                  <p className="text-[12.5px] text-[#7a746c]">
-                    Tap the heart on photos you want in your final printed album.
-                  </p>
+                  {!wedding.allowDownload ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e6d0cc] bg-[#fdf4f3] px-3.5 py-1.5 text-[12px] font-semibold text-[#a63d32]">
+                      <Lock className="h-3.5 w-3.5" />
+                      View Only · Downloads locked by studio
+                    </span>
+                  ) : (
+                    <p className="text-[12.5px] text-[#7a746c]">
+                      Tap the heart on photos you want in your final printed album.
+                    </p>
+                  )}
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -430,10 +440,16 @@ export default function ClientPanel({
                       key={p.id}
                       className="overflow-hidden rounded-2xl border border-[#efeae6] bg-white shadow-[0_12px_30px_rgba(40,24,16,0.04)]"
                     >
-                      <div className="relative aspect-[4/5] bg-[#141414]">
+                      <div
+                        onContextMenu={(e) => {
+                          if (!wedding.allowDownload) e.preventDefault();
+                        }}
+                        className="relative aspect-[4/5] bg-[#141414] select-none"
+                      >
                         <img
                           src={p.src}
                           alt={p.title}
+                          draggable={wedding.allowDownload}
                           className="h-full w-full object-cover"
                         />
                         <div
@@ -465,14 +481,24 @@ export default function ClientPanel({
                           <h3 className="text-[14px] font-semibold text-[#141414]">{p.title}</h3>
                           <p className="text-[12px] text-[#8a847c]">{p.eventTag}</p>
                         </div>
-                        <a
-                          href={p.src}
-                          download={`${p.title}.png`}
-                          className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e6e1db] text-[#5e5954] hover:bg-[#f4f0ec]"
-                          title="Download photo"
-                        >
-                          <Download className="h-3.5 w-3.5" />
-                        </a>
+                        {wedding.allowDownload ? (
+                          <a
+                            href={p.src}
+                            download={`${p.title}.png`}
+                            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e6e1db] text-[#5e5954] hover:bg-[#f4f0ec]"
+                            title="Download photo"
+                          >
+                            <Download className="h-3.5 w-3.5" />
+                          </a>
+                        ) : (
+                          <span
+                            title="Downloads disabled by studio"
+                            className="inline-flex h-8 items-center gap-1 rounded-full border border-[#e6d0cc] bg-[#fdf4f3] px-2.5 text-[10.5px] font-semibold text-[#a63d32]"
+                          >
+                            <Lock className="h-3 w-3" />
+                            View only
+                          </span>
+                        )}
                       </div>
                     </article>
                   ))}
@@ -559,7 +585,12 @@ export default function ClientPanel({
                     All high-resolution edited photos delivered by {watermark.studioName}.
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">
-                    {wedding.driveLink ? (
+                    {!wedding.allowDownload ? (
+                      <span className="inline-flex items-center gap-2 rounded-full border border-[#e6d0cc] bg-[#fdf4f3] px-4 py-2 text-[13px] font-semibold text-[#a63d32]">
+                        <Lock className="h-3.5 w-3.5" />
+                        Downloads locked by studio — message us to enable access.
+                      </span>
+                    ) : wedding.driveLink ? (
                       <>
                         <a
                           href={wedding.driveLink}

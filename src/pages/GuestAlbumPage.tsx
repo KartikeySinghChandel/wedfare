@@ -14,17 +14,8 @@ import {
   Unlock,
 } from 'lucide-react';
 import ClientQrModal from '../components/studio/ClientQrModal';
-
-function IgIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
-import { Link, useParams } from 'react-router-dom';
+import InstagramFollowGateScreen from '../components/InstagramFollowGateScreen';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import type {
   InstagramGateSettings,
   WatermarkSettings,
@@ -45,6 +36,7 @@ export default function GuestAlbumPage({
   onToggleLike,
 }: GuestAlbumPageProps) {
   const { code = '' } = useParams();
+  const [searchParams] = useSearchParams();
   const wedding = useMemo(
     () =>
       weddings.find((w) => w.code.toUpperCase() === code.toUpperCase()) ||
@@ -52,12 +44,13 @@ export default function GuestAlbumPage({
     [weddings, code]
   );
 
+  const urlPin = (searchParams.get('pin') || '').trim();
   const [mode, setMode] = useState<'all' | 'matched' | 'liked'>('all');
   const [scanning, setScanning] = useState(false);
   const [matchedReady, setMatchedReady] = useState(false);
   const [pinOpen, setPinOpen] = useState(false);
-  const [pinInput, setPinInput] = useState('');
-  const [pinUnlocked, setPinUnlocked] = useState(false);
+  const [pinInput, setPinInput] = useState(urlPin);
+  const [pinUnlocked, setPinUnlocked] = useState(() => Boolean(urlPin && urlPin === wedding.pin));
   const [pinError, setPinError] = useState('');
   const [followedIg, setFollowedIg] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
@@ -212,7 +205,7 @@ export default function GuestAlbumPage({
                     </>
                   )}
                 </button>
-                {wedding.driveLink && (
+                {wedding.driveLink && wedding.allowDownload && (
                   <a
                     href={wedding.driveLink}
                     target="_blank"
@@ -224,50 +217,26 @@ export default function GuestAlbumPage({
                     <ExternalLink className="h-3 w-3" />
                   </a>
                 )}
+                {!wedding.allowDownload && (
+                  <span className="inline-flex h-11 items-center gap-1.5 rounded-full border border-white/25 bg-black/45 px-4 text-[12.5px] font-semibold text-white/90 backdrop-blur-md">
+                    <Lock className="h-3.5 w-3.5 text-[#f0cf99]" />
+                    View only (Downloads locked)
+                  </span>
+                )}
               </div>
             </div>
           </div>
         </div>
 
-        {/* Instagram Follow Gate */}
-        <AnimatePresence>
-          {showIgGate && (
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mx-auto mt-8 max-w-lg rounded-[24px] border border-[#efeae6] bg-white p-8 text-center shadow-[0_24px_60px_rgba(40,24,16,0.08)]"
-            >
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white shadow-md">
-                <IgIcon className="h-7 w-7" />
-              </div>
-              <h2 className="font-serif-display mt-4 text-[34px] leading-tight text-[#141414]">
-                Follow to unlock photos
-              </h2>
-              <p className="mt-2 text-[14px] text-[#6f6a64]">
-                Please follow <strong className="text-[#141414]">@{igGate.username}</strong> on Instagram to view and download the wedding gallery.
-              </p>
-              <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-                <a
-                  href={`https://instagram.com/${igGate.username}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => setFollowedIg(true)}
-                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#141414] text-[14px] font-semibold text-white hover:bg-[#2c2c2c]"
-                >
-                  <IgIcon className="h-4 w-4" />
-                  Follow @{igGate.username}
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setFollowedIg(true)}
-                  className="h-12 rounded-full border border-[#e6e1db] px-5 text-[13.5px] font-semibold text-[#5e5954] cursor-pointer"
-                >
-                  I followed
-                </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Strict Compulsory Instagram Follow Gate */}
+        {showIgGate && (
+          <InstagramFollowGateScreen
+            igGate={igGate}
+            targetLabel="the wedding photos"
+            embedded
+            onUnlocked={() => setFollowedIg(true)}
+          />
+        )}
 
         {/* Gallery (hidden while IG gate is active) */}
         {!showIgGate && (
@@ -343,10 +312,16 @@ export default function GuestAlbumPage({
                   animate={{ opacity: 1, scale: 1 }}
                   className="group relative overflow-hidden rounded-2xl border border-[#efeae6] bg-white shadow-[0_14px_34px_rgba(40,24,16,0.05)]"
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden bg-[#141414]">
+                  <div
+                    onContextMenu={(e) => {
+                      if (!wedding.allowDownload) e.preventDefault();
+                    }}
+                    className="relative aspect-[4/5] overflow-hidden bg-[#141414] select-none"
+                  >
                     <img
                       src={photo.src}
                       alt={photo.title}
+                      draggable={wedding.allowDownload}
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
                     {/* Exact dragged studio logo watermark */}
