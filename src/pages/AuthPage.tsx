@@ -9,12 +9,14 @@ import {
   KeyRound,
   Mail,
   Phone,
+  QrCode,
   ShieldCheck,
   Smartphone,
   Sparkles,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import OtpInput from '../components/OtpInput';
+import QrScannerModal from '../components/QrScannerModal';
 import { STORAGE_KEYS, type StudioUser } from '../data/weddings';
 
 type AuthMode = 'login' | 'register' | 'otp-login' | 'forgot' | 'guest';
@@ -76,6 +78,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
 
   const [error, setError] = useState('');
   const [infoToast, setInfoToast] = useState('');
+  const [qrOpen, setQrOpen] = useState(false);
 
   useEffect(() => {
     setMode(initialMode);
@@ -840,6 +843,18 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
                 </motion.form>
               )}
             </AnimatePresence>
+
+            {/* Direct QR Code Scan Entry */}
+            <div className="mt-5 border-t border-white/[0.08] pt-5">
+              <button
+                type="button"
+                onClick={() => setQrOpen(true)}
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#d4af72]/40 bg-[#d4af72]/10 text-[13.5px] font-semibold text-[#edd4a6] transition hover:bg-[#d4af72]/20 cursor-pointer"
+              >
+                <QrCode className="h-4 w-4 text-[#d4af72]" />
+                Scan QR Code to Enter Gallery
+              </button>
+            </div>
           </div>
         </motion.div>
 
@@ -887,6 +902,7 @@ export default function AuthPage({ initialMode, onAuth }: AuthPageProps) {
           </div>
         </motion.div>
       </main>
+      <QrScannerModal open={qrOpen} onClose={() => setQrOpen(false)} />
     </div>
   );
 }

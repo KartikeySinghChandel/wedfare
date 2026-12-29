@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ClientQrModal from '../components/studio/ClientQrModal';
+import QrScannerModal from '../components/QrScannerModal';
 import {
   formatINR,
   type LeadRecord,
@@ -51,6 +52,7 @@ export default function ClientPanel({
   const [tab, setTab] = useState<ClientTab>('overview');
   const [photoFilter, setPhotoFilter] = useState<'all' | 'matched' | 'liked'>('all');
   const [qrOpen, setQrOpen] = useState(false);
+  const [scannerOpen, setScannerOpen] = useState(false);
   const [scanning, setScanning] = useState(false);
   const [scanDone, setScanDone] = useState(false);
   const [chatText, setChatText] = useState('');
@@ -191,6 +193,14 @@ export default function ClientPanel({
                     </option>
                   ))}
                 </select>
+                <button
+                  type="button"
+                  onClick={() => setScannerOpen(true)}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-[#131318] px-4 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#f5f1eb] hover:border-[#d4af72]/50 cursor-pointer"
+                >
+                  <Camera className="h-3.5 w-3.5 text-[#d4af72]" />
+                  Scan QR
+                </button>
                 <button
                   type="button"
                   onClick={() => setQrOpen(true)}
@@ -776,6 +786,7 @@ export default function ClientPanel({
         studioName={watermark.studioName}
         onClose={() => setQrOpen(false)}
       />
+      <QrScannerModal open={scannerOpen} onClose={() => setScannerOpen(false)} />
     </div>
   );
 }
